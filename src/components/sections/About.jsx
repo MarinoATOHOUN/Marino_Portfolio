@@ -4,7 +4,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { Cpu, Code, Rocket, Users, Quote, ArrowRight, Sparkles, ChevronRight, Terminal, Binary, MapPin, Calendar, Award, Eye, Zap } from 'lucide-react'
 import DataCurve from '@/components/effects/DataCurve'
 import ProcessDiagram from '@/components/ui/ProcessDiagram'
-import profilePicture from '@/assets/marino.png'
+import profilePicture from '@/assets/marino-profile.jpeg'
 import { useTranslation } from 'react-i18next'
 
 const highlightIcons = [Cpu, Code, Rocket, Users]
