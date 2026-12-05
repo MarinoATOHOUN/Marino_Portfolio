@@ -241,11 +241,89 @@
         ]
       },
       {
+        "id": "maths",
+        "title": "GeoLab Interactive",
+        "tagline": "Laboratoire de géométrie 2D, 3D & IA",
+        "description": "Un laboratoire de géométrie interactif dans le navigateur : canevas vectoriel 2D, solides 3D manipulables, tuteur IA Euclide et exports académiques.",
+        "fullDescription": "GeoLab fait vivre la géométrie du plan à l'espace 3D. Il combine 35 outils de construction vectorielle, 10 solides 3D manipulables, 6 modules de cours guidés et 7 exercices interactifs. Les figures recalculent longueurs, angles et invariants en temps réel, tandis que le tuteur IA Euclide guide le raisonnement pas à pas sans donner la solution. Les travaux s'exportent en PDF A4, SVG, PNG ou GeoGebra, directement dans le navigateur, sans installation.",
+        "problem": "Une figure figée n'illustre qu'un seul cas, ce qui empêche de distinguer ce qui est toujours vrai d'un simple accident de tracé.",
+        "solution": "Un canevas qui recalcule en temps réel longueurs, angles et propriétés lorsque les points bougent, transformant les théorèmes en preuves visibles avec un guidage IA.",
+        "impact": "Les élèves explorent, conjecturent et vérifient ; les enseignants projettent des figures vivantes et gagnent du temps sur la préparation des fiches.",
+        "role": "Créateur & Développeur",
+        "vision": "Une géométrie que l'on peut toucher, tester et comprendre.",
+        "metrics": [
+          {
+            "label": "Outils 2D",
+            "value": "35"
+          },
+          {
+            "label": "Solides 3D",
+            "value": "10"
+          },
+          {
+            "label": "Exports",
+            "value": "4 formats"
+          }
+        ]
+      },
+      {
+        "id": "opportunityos",
+        "title": "Opportunity Autopilot",
+        "tagline": "Trouvez les bons financements. Gagnez-les.",
+        "description": "Un pilote automatique d'opportunités pour les startups, PME et professionnels africains : il découvre subventions, accélérateurs, concours et appels d'offres, puis rédige des candidatures ancrées dans vos données — avec validation humaine avant tout envoi.",
+        "fullDescription": "Opportunity Autopilot normalise les opportunités issues de flux RSS, d'API et de listes curatées dans un flux unique dédupliqué, puis les évalue selon le profil de l'organisation en extrayant prérequis et échéances. Une base de connaissances conserve mission, traction et équipe ; l'agent Writer rédige des réponses citant les faits utilisés et signale les informations manquantes au lieu d'inventer. Chaque action sensible — envoi, e-mail, dépôt — attend votre validation avec la charge utile visible, puis est consignée dans une piste d'audit immuable.",
+        "problem": "Les opportunités sont dispersées sur des dizaines de portails, les candidatures répètent les mêmes réponses et les outils entièrement automatiques font perdre le contrôle.",
+        "solution": "Un pipeline unifié, une base de connaissances réutilisable et une automatisation contrôlée où les agents préparent et l'utilisateur décide.",
+        "impact": "Aider les startups et professionnels africains à passer moins de temps à chercher et réécrire, et plus de temps à gagner des opportunités.",
+        "role": "Créateur & Développeur",
+        "vision": "Chaque bonne opportunité trouve les personnes prêtes à la saisir.",
+        "metrics": [
+          {
+            "label": "Pipeline",
+            "value": "Unifié"
+          },
+          {
+            "label": "Agents IA",
+            "value": "Scout + Writer"
+          },
+          {
+            "label": "Contrôle",
+            "value": "Validation humaine"
+          }
+        ]
+      },
+      {
+        "id": "sikali",
+        "title": "Sikali",
+        "tagline": "Commerce social & affiliation locale",
+        "description": "Une plateforme béninoise de commerce social et d'affiliation locale qui transforme les recommandations de quartier en ventes mesurables — commission de 8 à 12 % fixée par le commerçant, versée sous 7 jours après livraison.",
+        "fullDescription": "Sikali relie les commerçants locaux aux apporteurs qui recommandent leurs produits à leur réseau. Le commerçant publie un produit, un prix, un stock et une commission ; l'apporteur partage un lien unique sur WhatsApp ou en personne. Chaque clic est journalisé, chaque vente attribuée, et la commission calculée après livraison et encaissement — avec paiement Mobile Money sous 7 jours. Le pilote de Cotonou réunit 50+ commerçants, 200+ apporteurs actifs et 1 500+ ventes attribuées.",
+        "problem": "Les commerçants locaux manquent de visibilité abordable, tandis que les apporteurs de confiance n'ont aucun moyen de monétiser leur influence.",
+        "solution": "Une plateforme de commerce social avec liens traçables, commissions transparentes et paiement après livraison et encaissement.",
+        "impact": "Créer un revenu mesurable pour les apporteurs locaux et offrir aux commerçants un canal de vente abordable fondé sur la confiance.",
+        "role": "Créateur & Développeur",
+        "vision": "La confiance locale transformée en économie juste et mesurable.",
+        "metrics": [
+          {
+            "label": "Commerçants",
+            "value": "50+"
+          },
+          {
+            "label": "Apporteurs",
+            "value": "200+"
+          },
+          {
+            "label": "Ventes",
+            "value": "1 500+"
+          }
+        ]
+      },
+      {
         "id": "greenmetrics",
-        "title": "GreenMetrics",
-        "tagline": "Agriculture de Précision par IA",
-        "description": "Une plateforme SaaS d'agriculture de précision qui transforme l'agriculture traditionnelle en un écosystème data-driven, conçu pour les agriculteurs africains.",
-        "fullDescription": "GreenMetrics est une plateforme SaaS d'agriculture de précision avec gestion des cultures, suivi des récoltes, dépenses catégorisées, tableau de bord KPI, chatbot AgriTalk IA via Groq, AILab pour rapports analytiques avec export PDF, conseils agricoles personnalisés, marketplace et système Freemium/Pro/Expert.",
+        "title": "GreenMetric",
+        "tagline": "Gestion agricole & analyses IA",
+        "description": "Un SaaS de gestion agricole qui centralise cultures, récoltes et dépenses dans un tableau de bord et utilise l'IA pour transformer les données du terrain en décisions concrètes.",
+        "fullDescription": "GreenMetric offre aux agriculteurs un seul endroit pour piloter leur exploitation : parcelles avec dates de plantation, surfaces et coûts initiaux ; récoltes avec quantité, qualité et prix de vente ; dépenses catégorisées en FCFA ; et un tableau de bord avec statistiques clés et évolutions. Les rapports IA génèrent synthèses et pistes d'amélioration à partir des données de la ferme, tandis qu'un conseiller IA répond aux questions pratiques. Le tout est exportable en CSV et accessible sur mobile, tablette ou ordinateur.",
         "problem": "Les agriculteurs africains n'ont pas accès aux outils data-driven pour la gestion des cultures et l'accès au marché.",
         "solution": "Une plateforme SaaS complète combinant gestion agricole, intelligence artificielle et marketplace.",
         "impact": "Permettre aux agriculteurs africains d'augmenter leur productivité et de réduire leurs coûts.",
@@ -253,42 +331,42 @@
         "vision": "Une agriculture data-driven pour chaque agriculteur africain.",
         "metrics": [
           {
-            "label": "Fonctions IA",
-            "value": "AgriTalk + AILab"
+            "label": "IA",
+            "value": "Rapports + Conseiller"
           },
           {
-            "label": "Marketplace",
-            "value": "Intégrée"
+            "label": "Devise",
+            "value": "FCFA"
           },
           {
-            "label": "Offres",
-            "value": "Free/Pro/Expert"
+            "label": "Accès",
+            "value": "Mobile & desktop"
           }
         ]
       },
       {
         "id": "edulab",
-        "title": "EduLab Africa",
-        "tagline": "Plateforme d'Apprentissage Interactif par IA",
-        "description": "Une plateforme éducative moderne pour l'Afrique avec tuteur IA, mentorat, forum communautaire et outils interactifs.",
-        "fullDescription": "EduLab Africa est une plateforme e-learning complète intégrant un tuteur IA (Gemini, GPT, Groq, Ollama), forum Q&A, mentorat avec réservation et avis, messagerie temps réel, badges et classements, bourses et opportunités, atlas 3D avec Cesium, labo de code avec Sandpack et Monaco Editor, mind maps avec Markmap, programmation visuelle avec Blockly et simulateur physique avec Matter.js.",
-        "problem": "Les étudiants africains n'ont pas accès à des outils éducatifs interactifs et IA adaptés à leur contexte.",
-        "solution": "Une plateforme éducative tout-en-un avec tuteur IA, apprentissage communautaire, mentorat et outils interactifs.",
-        "impact": "Démocratiser l'éducation de qualité en Afrique à travers des expériences d'apprentissage IA et communautaires.",
+        "title": "StudLab Africa",
+        "tagline": "De la théorie à la pratique",
+        "description": "Une communauté éducative qui relie le savoir académique aux compétences réelles : laboratoires virtuels, outils pratiques, mentors, forum et opportunités concrètes.",
+        "fullDescription": "StudLab Africa transforme la théorie en pratique avec un écosystème pensé pour les apprenants africains. Il combine 50+ outils pratiques et laboratoires virtuels, un tuteur IA, un forum communautaire, 200+ mentors, des bourses et opportunités, ainsi que des cours et certifications. Les apprenants peuvent lancer des simulations scientifiques, coder dans le navigateur, poser des questions, trouver un mentor et appliquer leurs connaissances à des projets concrets — au Bénin, au Sénégal, en Côte d'Ivoire et au-delà.",
+        "problem": "Le système éducatif africain offre trop de théorie et pas assez de pratique, privant les étudiants de laboratoires, d'outils modernes et de réseaux professionnels.",
+        "solution": "Une communauté d'apprentissage tout-en-un combinant laboratoires virtuels, outils pratiques, tutorat IA, mentorat et opportunités réelles.",
+        "impact": "Donner à 5 000+ apprenants les compétences pratiques et les connexions pour passer du savoir académique à l'impact réel.",
         "role": "Créateur & Développeur",
         "vision": "Une éducation de qualité pour chaque apprenant africain.",
         "metrics": [
           {
-            "label": "Modèles IA",
-            "value": "4 LLMs"
+            "label": "Apprenants",
+            "value": "5 000+"
+          },
+          {
+            "label": "Mentors",
+            "value": "200+"
           },
           {
             "label": "Outils",
-            "value": "10+ Interactifs"
-          },
-          {
-            "label": "Fonctions",
-            "value": "Tuteur IA + Mentorat"
+            "value": "50+"
           }
         ]
       },
@@ -296,8 +374,8 @@
         "id": "edushare",
         "title": "EduShare",
         "tagline": "Plateforme Éducative Open-Source avec RAG IA",
-        "description": "Plateforme de partage de documents PDF avec assistant RAG zéro-dépendance utilisant BM25. Transformez des PDF éducatifs en sources de connaissances interactives.",
-        "fullDescription": "EduShare est une plateforme complète de partage de PDF éducatifs avec assistant IA propulsé par un système RAG personnalisé utilisant BM25 Okapi — sans dépendances externes. Fonctionnalités : extraction intelligente par page, découpage intelligent, recherche BM25 avec réponses sourcées, recherche plein texte avec filtres, résumé IA, quiz et traduction, recommandations personnalisées, API développeur avec quotas et forfaits, commentaires, favoris et notifications.",
+        "description": "Une plateforme gratuite de PDF éducatifs pour chercher, prévisualiser, télécharger et partager des cours — avec un assistant IA qui répond aux questions et cite les pages utilisées.",
+        "fullDescription": "EduShare rend les documents éducatifs plus faciles à trouver et à comprendre. Les apprenants peuvent parcourir par matière ou mot-clé, prévisualiser un PDF avant de le télécharger et le lire sans compte. Un assistant RAG intégré permet aux utilisateurs connectés de poser des questions sur un document et renvoie des réponses avec les pages sources, tandis que des outils IA aident à générer résumés, quiz et traductions. Les contributeurs peuvent partager leurs supports, avec commentaires, favoris, badges, notifications et API développeur.",
         "problem": "L'accès aux ressources éducatives de qualité reste limité, et les PDF statiques manquent d'interactivité.",
         "solution": "Une plateforme ouverte de partage de PDF avec un système RAG BM25 personnalisé rendant les documents interactifs.",
         "impact": "Démocratiser l'accès aux ressources éducatives en Afrique avec une interaction documentaire intelligente.",
@@ -305,172 +383,68 @@
         "vision": "Une éducation intelligente et gratuite pour tous.",
         "metrics": [
           {
-            "label": "Moteur RAG",
-            "value": "BM25 Zero-Dep"
-          },
-          {
-            "label": "API",
-            "value": "REST Publique"
-          },
-          {
-            "label": "État",
-            "value": "Production"
-          }
-        ]
-      },
-      {
-        "id": "legaleaseai",
-        "title": "LegalEase AI",
-        "tagline": "Analyseur de Documents Juridiques IA",
-        "description": "Application web full stack qui analyse et simplifie automatiquement les documents juridiques de tout site web via l'IA multimodèle.",
-        "fullDescription": "LegalEase AI explore automatiquement les sites web, détecte les URLs juridiques, extrait le contenu et analyse les documents juridiques via un système IA multimodèle avec fallback automatique (Ollama, OpenAI). Produit des résumés exécutifs, analyse de collecte de données, politiques d'utilisation, score de lisibilité (1-10) et niveau de risque, cache 24h, newsletter, logs d'activité avec géolocalisation.",
-        "problem": "Les documents juridiques sont longs, complexes et difficiles à comprendre pour les non-juristes.",
-        "solution": "Une plateforme IA qui explore, extrait et analyse automatiquement les documents juridiques de tout site web.",
-        "impact": "Rendre la transparence juridique accessible à tous en simplifiant les documents complexes.",
-        "role": "Créateur & Développeur",
-        "vision": "La clarté juridique pour chaque internaute.",
-        "metrics": [
-          {
-            "label": "Modèles IA",
-            "value": "Multi-Modèle"
-          },
-          {
-            "label": "Analyse",
-            "value": "Automatisée"
-          },
-          {
-            "label": "Score Risque",
-            "value": "Échelle 1-10"
-          }
-        ]
-      },
-      {
-        "id": "finetune",
-        "title": "FineTune Platform",
-        "tagline": "SaaS de Fine-Tuning LLM d'Entreprise",
-        "description": "Plateforme SaaS de fine-tuning de LLMs avec LoRA/QLoRA, démocratisant l'adaptation de modèles IA pour des solutions métier spécialisées.",
-        "fullDescription": "FineTune Platform est un SaaS d'entreprise pour le fine-tuning de LLMs. Supporte LoRA/QLoRA pour Llama 2, Mistral 7B, CodeLlama 7B. Fonctionnalités : hyperparamètres configurables, infrastructure GPU/CPU performante, upload de datasets en CSV/JSON/JSONL avec validation automatique, métriques d'entraînement temps réel, Stripe crédits avec remboursement automatique, gestion d'artefacts.",
-        "problem": "Le fine-tuning de LLMs pour des cas d'usage métier spécialisés nécessite une expertise technique et une infrastructure coûteuse.",
-        "solution": "Une plateforme SaaS accessible rendant le fine-tuning LLM d'entreprise possible via LoRA/QLoRA.",
-        "impact": "Démocratiser la personnalisation de LLMs pour les entreprises de toutes tailles.",
-        "role": "Créateur & Développeur",
-        "vision": "Des modèles IA sur mesure pour chaque entreprise.",
-        "metrics": [
-          {
-            "label": "Modèles",
-            "value": "4 LLMs"
-          },
-          {
-            "label": "Méthode",
-            "value": "LoRA/QLoRA"
-          },
-          {
-            "label": "Paiement",
-            "value": "Crédits Stripe"
-          }
-        ]
-      },
-      {
-        "id": "saasbuilder",
-        "title": "SaaS Builder (Djangent)",
-        "tagline": "Système d'Ingénierie Logicielle Agentique",
-        "description": "Plateforme full stack orchestrant un système multi-agents pour transformer une intention métier en logiciel sécurisé et performant.",
-        "fullDescription": "SaaS Builder (Djangent) orchestre un système multi-agents IA : Agent Planificateur pour décomposition DAG, Architecte IA pour conception système, Orchestrateur de Code pour génération autonome, et Exécuteur Sandbox pour tests Docker isolés. Inclut mémoire RAG par projet, boucle d'auto-correction, API documentée et modèle Freemium/SaaS Pro/Enterprise.",
-        "problem": "Construire un logiciel prêt pour la production est chronophage et nécessite des expertises diverses.",
-        "solution": "Un OS agentique qui orchestre plusieurs agents IA pour concevoir, construire et déployer du logiciel de façon autonome.",
-        "impact": "Accélération du développement logiciel par 10x grâce à la collaboration d'agents IA autonomes.",
-        "role": "Créateur & Développeur",
-        "vision": "L'ingénierie logicielle augmentée par des agents IA autonomes.",
-        "metrics": [
-          {
-            "label": "Agents",
-            "value": "4 Agents IA"
-          },
-          {
-            "label": "Paradigme",
-            "value": "SE Agentique"
-          },
-          {
-            "label": "Exécution",
-            "value": "Sandbox Docker"
-          }
-        ]
-      },
-      {
-        "id": "blackbenai",
-        "title": "BlackBenAI",
-        "tagline": "Site Corporate IA Africain",
-        "description": "Site web corporate pour BlackBenAI, startup IA béninoise. Présente 6 plateformes SaaS, l'équipe et les services.",
-        "fullDescription": "Site corporate BlackBenAI (V2) présentant les 6 plateformes SaaS : LegalEase AI, GreenMetrics, FineTune AI, EduShare, SaaS Builder et AfriDataHub. Pages interactives avec carrousels, démos interactives, pages légales (RGPD, OHADA, FAQ), recrutement, PWA avec Service Worker, images WebP optimisées et SEO complet.",
-        "problem": "BlackBenAI avait besoin d'une présence web professionnelle pour présenter ses multiples produits IA.",
-        "solution": "Un site corporate performant et optimisé SEO avec démos produits interactives et PWA.",
-        "impact": "Établir la présence numérique de BlackBenAI comme startup IA africaine leader avec 6 plateformes.",
-        "role": "Créateur & Développeur",
-        "vision": "L'excellence IA africaine, présentée au monde.",
-        "metrics": [
-          {
-            "label": "Produits",
-            "value": "6 SaaS"
-          },
-          {
-            "label": "Tech",
-            "value": "React + Vite"
-          },
-          {
-            "label": "PWA",
-            "value": "Service Worker"
-          }
-        ]
-      },
-      {
-        "id": "blackbenos",
-        "title": "BlackBenOS",
-        "tagline": "ERP d'Entreprise & Gestion Interne",
-        "description": "Plateforme ERP complète pour BlackBenAI avec gestion des employés, projets, finances, CRM et assistant IA.",
-        "fullDescription": "BlackBenOS est une plateforme de gestion d'entreprise complète avec tableau de bord analytique, gestion des employés (7 groupes, compétences L0-L5), gestion de projets (Kanban, tâches, risques), finances (transactions, factures, budget), documents (catégories, workflows d'approbation), CRM, messagerie interne, annonces riche-texte, notifications temps réel et assistant IA Google Gemini.",
-        "problem": "Les startups IA en croissance ont besoin d'outils de gestion interne adaptés à leurs flux de travail spécifiques.",
-        "solution": "Un ERP complet avec gestion des employés, projets, finances, CRM, messagerie et assistance IA.",
-        "impact": "Rationalisation des opérations internes de BlackBenAI avec un système de gestion unifié et augmenté par IA.",
-        "role": "Créateur & Développeur",
-        "vision": "Une gestion d'entreprise augmentée par IA pour les startups.",
-        "metrics": [
-          {
-            "label": "Modules",
-            "value": "8+"
-          },
-          {
-            "label": "Rôles",
-            "value": "7 Hiérarchies"
+            "label": "Accès",
+            "value": "Gratuit"
           },
           {
             "label": "IA",
-            "value": "Assistant Gemini"
+            "value": "RAG + citations"
+          },
+          {
+            "label": "Formats",
+            "value": "PDF"
           }
         ]
       },
       {
-        "id": "virtualabo",
-        "title": "Virtual Labo Chimique",
-        "tagline": "Laboratoire de Chimie Virtuel 3D",
-        "description": "Laboratoire de chimie virtuel 3D interactif simulant des réactions chimiques, avec gestion de classes et support de 5 langues.",
-        "fullDescription": "Virtual Labo Chimique est un laboratoire éducatif immersif avec environnements 3D Three.js, 8 modèles GLB, matériaux verre et ombres. Inclut laboratoire 2D Fabric.js, catalogue de 121+ substances et 60 équipements, observations IA via Groq, sécurité avec checklist 10 points, gestion de classe, quiz IA, glossaire multilingue (5 langues), PWA offline, 8 expériences et rapports PDF.",
-        "problem": "L'accès aux équipements de laboratoire de chimie est limité dans de nombreuses écoles africaines.",
-        "solution": "Un laboratoire de chimie virtuel 3D immersif simulant des expériences réelles, multilingue et hors ligne.",
-        "impact": "Permettre l'enseignement pratique de la chimie aux étudiants sans accès à un laboratoire physique.",
+        "id": "chimie",
+        "title": "LaboVirtuel",
+        "tagline": "Laboratoire de chimie virtuel & IA",
+        "description": "Un laboratoire de chimie virtuel interactif : manipulez 119 substances, simulez des réactions réalistes et comprenez chaque phénomène avec un assistant IA pédagogique.",
+        "fullDescription": "LaboVirtuel recrée une paillasse de chimie complète dans le navigateur. Les élèves choisissent parmi 119 substances documentées, utilisent la verrerie et les équipements, ajustent quantités et température, puis observent des réactions simulées avec équations et explications. Un tableau périodique interactif, des kits d'expériences à faible coût et un assistant IA pédagogique soutiennent l'apprentissage, tandis que la plateforme s'aligne sur les programmes BAC, WAEC, GCE, CAPES et ENEM. Aucun laboratoire physique ni installation requis — juste un navigateur.",
+        "problem": "De nombreuses écoles africaines manquent de laboratoires de chimie fonctionnels, privant les élèves des expériences pratiques au cœur de l'éducation scientifique.",
+        "solution": "Un laboratoire virtuel dans le navigateur avec substances, équipements, réactions réalistes et guidage IA, conçu pour les contextes à faibles ressources.",
+        "impact": "Donner aux élèves de 15+ pays africains accès à une chimie pratique sans le coût, les risques ou l'infrastructure d'un laboratoire physique.",
         "role": "Créateur & Développeur",
         "vision": "Des laboratoires virtuels pour chaque étudiant en sciences.",
         "metrics": [
           {
-            "label": "Modèles 3D",
-            "value": "8 GLB"
-          },
-          {
-            "label": "Langues",
-            "value": "5"
-          },
-          {
             "label": "Substances",
-            "value": "121+"
+            "value": "119"
+          },
+          {
+            "label": "Programmes",
+            "value": "BAC · WAEC · GCE"
+          },
+          {
+            "label": "Accès",
+            "value": "Navigateur"
+          }
+        ]
+      },
+      {
+        "id": "saasui",
+        "title": "SaaS-UI",
+        "tagline": "Des design systems prêts pour les agents IA",
+        "description": "Un éditeur visuel de design system local-first qui transforme une direction de marque en CSS, Tailwind, TypeScript, JSON et Markdown exacts — et en prompt précis dont un agent IA a besoin pour construire le site.",
+        "fullDescription": "SaaS-UI transforme une direction de marque en un design system vivant et prévisualisable. Clonez une marque publique depuis son URL, ajustez-la à la main ou avec un agent de design, puis inspectez le résultat en direct. L'éditeur exporte du CSS, Tailwind, TypeScript, JSON et Markdown exacts, et génère un prompt de build prêt pour des outils comme OpenCode ou Claude Code. Son architecture open core combine un éditeur local MIT et une collaboration cloud optionnelle, l'accès MCP, la synchronisation d'équipe et un agent de design.",
+        "problem": "Transformer une direction de marque en design system cohérent — puis en brief d'implémentation exploitable par un agent — est lent, fragmenté et exige des compétences en design et en code.",
+        "solution": "Un constructeur visuel local-first avec exports exacts et un prompt unique qui transmet tout le design system à un agent IA.",
+        "impact": "Livrer des produits cohérents plus vite avec un design system utilisable par les humains comme par les agents, sans perte de traduction.",
+        "role": "Créateur & Développeur",
+        "vision": "Un seul design system, compris par chaque humain et chaque agent.",
+        "metrics": [
+          {
+            "label": "Modules",
+            "value": "10"
+          },
+          {
+            "label": "Exports",
+            "value": "5 formats"
+          },
+          {
+            "label": "Cœur",
+            "value": "MIT"
           }
         ]
       }
@@ -500,7 +474,9 @@
         "title": "DiabeteX Predictor",
         "description": "Modèle IA de prédiction précoce du diabète à partir de données de santé."
       }
-    ]
+    ],
+    "details": "Détails",
+    "close": "Fermer"
   },
   "experience": {
     "sectionLabel": "Expérience",
