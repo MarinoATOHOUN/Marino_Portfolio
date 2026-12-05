@@ -8,27 +8,41 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+:root {
+  --navy: #0f172a;
+  --blue: #3b82f6;
+  --green: #059669;
+  --slate: #475569;
+  --muted: #64748b;
+  --line: #e2e8f0;
+}
+
 body {
-  font-family: 'Inter', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   color: #1a1a2e;
-  background: #f0f2f5;
-  line-height: 1.5;
+  background: #eef1f5;
+  line-height: 1.45;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .page {
-  max-width: 210mm;
+  width: 210mm;
+  min-height: 297mm;
   margin: 0 auto;
   background: white;
   box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
 }
+
+.page + .page { margin-top: 24px; }
 
 /* === HEADER === */
 .header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  background: linear-gradient(135deg, #0b1220 0%, #16233b 52%, #0b1220 100%);
   color: white;
-  padding: 36px 40px 28px;
+  padding: 20px 34px 17px;
   position: relative;
   overflow: hidden;
 }
@@ -36,398 +50,504 @@ body {
 .header::before {
   content: '';
   position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+  top: -55%;
+  right: -15%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(59,130,246,0.16) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .header::after {
   content: '';
   position: absolute;
-  bottom: -30%;
-  left: -10%;
+  bottom: -35%;
+  left: -8%;
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(16,185,129,0.10) 0%, transparent 70%);
   pointer-events: none;
 }
 
 .header-content { position: relative; z-index: 1; }
 
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header-text { min-width: 0; flex: 1; }
+
 .header h1 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 2px;
+  letter-spacing: -0.025em;
+  margin-bottom: 1px;
+  line-height: 1.12;
 }
 
 .header h1 span { color: #60a5fa; }
 
 .header .title {
-  font-size: 14px;
-  font-weight: 500;
-  color: #94a3b8;
-  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 7px;
   letter-spacing: 0.01em;
 }
 
 .header .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  font-size: 11px;
+  gap: 4px 16px;
+  font-size: 9.5px;
   color: #cbd5e1;
 }
 
-.header .contact a {
-  color: #93c5fd;
-  text-decoration: none;
+.header .contact a { color: #93c5fd; text-decoration: none; }
+.header .contact a:hover { text-decoration: underline; }
+
+.photo {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(96,165,250,0.55);
+  box-shadow: 0 0 0 5px rgba(59,130,246,0.10), 0 8px 24px rgba(0,0,0,0.35);
+  flex-shrink: 0;
 }
 
-.header .contact a:hover { text-decoration: underline; }
+.header-tagline {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-left: 3px solid #3b82f6;
+  background: rgba(59,130,246,0.06);
+  border-radius: 0 5px 5px 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #dbeafe;
+}
 
 /* === SUMMARY === */
 .summary {
-  padding: 20px 40px;
+  padding: 12px 34px;
   background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 12.5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10.3px;
   color: #334155;
-  line-height: 1.6;
+  line-height: 1.5;
 }
+
+.summary strong { color: var(--navy); }
 
 /* === MAIN GRID === */
 .main { display: flex; }
 
-.main-left { width: 65%; padding: 24px 20px 24px 40px; }
-
-.main-right { width: 35%; padding: 24px 40px 24px 20px; background: #fafbfc; }
+.main-left { width: 64%; padding: 14px 17px 0 34px; }
+.main-right { width: 36%; padding: 14px 34px 0 17px; background: #fafbfc; border-left: 1px solid #eef2f7; }
 
 /* === SECTION === */
-.section { margin-bottom: 20px; }
+.section { margin-bottom: 10px; }
 
 .section-header {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #0f172a;
-  margin-bottom: 10px;
-  padding-bottom: 4px;
-  border-bottom: 2px solid #e2e8f0;
+  letter-spacing: 0.09em;
+  color: var(--navy);
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--line);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .section-header::before {
   content: '';
   display: inline-block;
   width: 3px;
-  height: 14px;
-  background: #3b82f6;
+  height: 13px;
+  background: var(--blue);
   border-radius: 2px;
 }
 
 /* === EXPERIENCE === */
-.experience-item { margin-bottom: 16px; }
+.experience-item { margin-bottom: 8px; break-inside: avoid; }
 
 .experience-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 2px;
+  gap: 8px;
+  margin-bottom: 1px;
 }
 
-.experience-role {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0f172a;
-}
+.experience-role { font-size: 12px; font-weight: 700; color: var(--navy); }
+.experience-company { font-size: 11px; font-weight: 600; color: var(--blue); }
+.experience-company a { color: var(--blue); text-decoration: none; }
+.experience-period { font-size: 9px; color: var(--muted); white-space: nowrap; }
+.experience-location { font-size: 8.8px; color: #94a3b8; margin-bottom: 3px; }
 
-.experience-company {
-  font-size: 12px;
-  font-weight: 600;
-  color: #3b82f6;
-}
-
-.experience-period {
-  font-size: 10.5px;
-  color: #64748b;
-  white-space: nowrap;
-}
-
-.experience-location {
-  font-size: 10.5px;
-  color: #94a3b8;
-  margin-bottom: 4px;
-}
-
-.experience-list {
-  list-style: none;
-  padding: 0;
-}
+.experience-list { list-style: none; padding: 0; }
 
 .experience-list li {
-  font-size: 11.5px;
+  font-size: 9.7px;
   color: #334155;
-  padding-left: 14px;
+  padding-left: 12px;
   position: relative;
-  margin-bottom: 3px;
-  line-height: 1.5;
+  margin-bottom: 1px;
+  line-height: 1.38;
 }
 
 .experience-list li::before {
   content: '▸';
   position: absolute;
   left: 1px;
-  color: #3b82f6;
-  font-size: 10px;
+  color: var(--blue);
+  font-size: 8.5px;
 }
 
 .experience-impact {
-  margin-top: 4px;
-  font-size: 11px;
+  margin-top: 2px;
+  font-size: 9px;
   font-weight: 600;
-  color: #059669;
-  padding: 3px 8px;
+  color: var(--green);
+  padding: 1px 6px;
   background: #ecfdf5;
   border-radius: 4px;
   display: inline-block;
 }
 
-.experience-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 5px;
-}
+.experience-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
 
 .experience-tags span {
-  font-size: 9px;
-  padding: 1px 7px;
+  font-size: 7.3px;
+  padding: 1px 6px;
   background: #eef2ff;
   color: #4338ca;
   border-radius: 3px;
   font-weight: 500;
 }
 
-/* === PROJECTS === */
-.project-item { margin-bottom: 12px; }
+/* === LEADERSHIP === */
+.lead-list { list-style: none; padding: 0; }
 
-.project-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+.lead-list li {
+  font-size: 9.2px;
+  color: #334155;
+  padding-left: 11px;
+  position: relative;
+  margin-bottom: 2px;
+  line-height: 1.4;
 }
 
-.project-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.project-role {
-  font-size: 10px;
-  color: #64748b;
-}
-
-.project-desc {
-  font-size: 11px;
-  color: #475569;
-  margin: 2px 0 3px;
-  line-height: 1.5;
-}
-
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-}
-
-.project-stack span {
-  font-size: 8.5px;
-  padding: 1px 6px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 3px;
-  border: 1px solid #e2e8f0;
+.lead-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 8px;
 }
 
 /* === SKILLS === */
-.skills-category { margin-bottom: 12px; }
+.skills-category { margin-bottom: 7px; }
 
 .skills-category-title {
-  font-size: 11px;
+  font-size: 9.2px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--navy);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
-.skills-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
+.skills-tags { display: flex; flex-wrap: wrap; gap: 3px; }
 
 .skills-tags span {
-  font-size: 10px;
-  padding: 2px 8px;
+  font-size: 8px;
+  padding: 1px 6px;
   background: white;
   color: #1e293b;
-  border: 1px solid #e2e8f0;
-  border-radius: 4px;
-  font-weight: 500;
-}
-
-/* === CERTIFICATIONS === */
-.cert-item {
-  font-size: 11px;
-  color: #334155;
-  padding: 3px 0;
-  border-bottom: 1px solid #f1f5f9;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cert-item:last-child { border-bottom: none; }
-
-.cert-title { flex: 1; }
-
-.cert-issuer {
-  font-size: 9px;
-  color: #64748b;
-  white-space: nowrap;
-  margin-left: 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
   font-weight: 500;
 }
 
 /* === EDUCATION === */
-.education-item {
-  font-size: 11.5px;
-  color: #334155;
-  margin-bottom: 4px;
-}
+.education-item { font-size: 9.6px; color: #334155; margin-bottom: 4px; break-inside: avoid; }
+.education-school { font-weight: 700; color: var(--navy); font-size: 10px; line-height: 1.35; }
+.education-detail { font-size: 8.6px; color: var(--muted); line-height: 1.45; margin-top: 1px; }
 
-.education-school {
-  font-weight: 700;
-  color: #0f172a;
-}
+/* === PAGE 2 === */
+.page-2 { page-break-before: always; }
 
-.education-detail {
-  font-size: 10.5px;
-  color: #64748b;
-}
-
-/* === LINKS === */
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
-}
-
-.links a {
-  font-size: 11px;
-  color: #3b82f6;
-  text-decoration: none;
+.page2-top {
+  background: linear-gradient(135deg, #0b1220 0%, #16233b 55%, #0b1220 100%);
+  color: white;
+  padding: 16px 34px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.links a:hover { text-decoration: underline; }
+.page2-top h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.page2-top h2 span { color: #60a5fa; }
+.page2-top .sub { font-size: 9px; color: #94a3b8; margin-top: 2px; }
+.page2-top .badge {
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #60a5fa;
+  border: 1px solid rgba(96,165,250,0.35);
+  background: rgba(59,130,246,0.10);
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.page2-body { padding: 16px 34px 0; }
+
+.projects-intro {
+  font-size: 9.8px;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 5px 5px 0;
+}
+
+.projects-intro strong { color: var(--navy); }
+
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.project-card {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: white;
+  break-inside: avoid;
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.project-title { font-size: 10.4px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.project-title a { color: var(--navy); text-decoration: none; }
+.project-title a:hover { color: var(--blue); }
+
+.project-role-badge {
+  font-size: 6.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--green);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.project-desc { font-size: 8.8px; color: #475569; line-height: 1.42; margin-bottom: 3px; }
+.project-desc strong { color: var(--navy); }
+
+.project-scope {
+  font-size: 8.2px;
+  color: #4338ca;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.project-scope strong { color: #312e81; }
+
+.project-stack { display: flex; flex-wrap: wrap; gap: 2px; }
+
+.project-stack span {
+  font-size: 6.8px;
+  padding: 0.5px 4.5px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 2px;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+}
+
+.workstyle { margin-top: 11px; }
+
+.workstyle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+.workstyle-card {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: 0 5px 5px 0;
+  padding: 6px 9px;
+  background: #f8fafc;
+  break-inside: avoid;
+}
+
+.workstyle-title {
+  font-size: 8.8px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.workstyle-card p { font-size: 8.2px; color: #475569; line-height: 1.42; }
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.cert-item {
+  font-size: 8.9px;
+  color: #334155;
+  padding: 2px 0;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cert-item:last-child { border-bottom: none; }
+.cert-title { flex: 1; }
+.cert-title a { color: #2563eb; text-decoration: none; }
+.cert-issuer { font-size: 7.6px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+
+.ref-item { font-size: 8.8px; color: #334155; margin-bottom: 7px; }
+.ref-name { font-weight: 700; color: var(--navy); font-size: 9.4px; }
+.ref-detail { font-size: 8.3px; color: var(--muted); line-height: 1.45; margin-top: 1px; }
+.ref-detail a { color: #2563eb; text-decoration: none; }
+
+.links { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+.links a { font-size: 8.6px; color: #3b82f6; text-decoration: none; }
+
+.mini-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.mini-tags span {
+  font-size: 8px;
+  padding: 1px 6px;
+  background: white;
+  color: #1e293b;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-weight: 500;
+}
 
 /* === PRINT === */
 @page { size: A4; margin: 0; }
 
 @media print {
   body { background: white; }
-  .page { box-shadow: none; margin: 0; max-width: 100%; }
-  .main-right { background: #fafbfc; }
+  .page { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
+  .page + .page { margin-top: 0; }
+  .page-2 { break-before: page; }
+  .project-card, .experience-item, .education-item { break-inside: avoid; }
+}
+
+@media screen {
+  body { padding: 24px 0; }
+  .page { border-radius: 2px; }
 }
 </style>
 </head>
 <body>
 
-<div class="page">
+<!-- ============================ PAGE 1 ============================ -->
+<div class="page page-1">
 
-  <!-- HEADER -->
   <div class="header">
     <div class="header-content">
-      <h1>Marino <span>ATOHOUN</span></h1>
-      <div class="title">AI Engineer &bull; Data Scientist &bull; Full Stack Python Developer</div>
-      <div class="contact">
-        <span>&#9742; +229 01 59 03 71 70</span>
-        <span>&#9993; marinoatohoun@gmail.com</span>
-        <span>&#9906; Cotonou, B&eacute;nin</span>
-        <a href="https://github.com/MarinoATOHOUN">github.com/MarinoATOHOUN</a>
-        <a href="https://www.linkedin.com/in/marino-atohoun">linkedin.com/in/marino-atohoun</a>
-        <a href="https://www.marinoatohoun.tech/">marinoatohoun.tech</a>
+      <div class="header-main">
+        <div class="header-text">
+          <h1>Marino <span>ATOHOUN</span></h1>
+          <div class="title">AI Engineer &bull; Tech Lead &bull; Fondateur BlackBenAI</div>
+          <div class="contact">
+            <span>&#9742; +229 01 59 03 71 70</span>
+            <span>&#9993; marinoatohoun@gmail.com</span>
+            <span>&#9906; Cotonou, Bénin</span>
+            <a href="https://github.com/MarinoATOHOUN">github.com/MarinoATOHOUN</a>
+            <a href="https://www.linkedin.com/in/marino-atohoun">linkedin.com/in/marino-atohoun</a>
+            <a href="https://www.marinoatohoun.tech/">marinoatohoun.tech</a>
+          </div>
+        </div>
+        <img class="photo" src="data:image/jpeg;base64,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" alt="Photo de Marino ATOHOUN">
+      </div>
+      <div class="header-tagline">
+        Je conçois, architecte et dirige la construction de plateformes IA et SaaS de bout en bout : cadrage produit, architecture technique, développement full-stack, IA de production, DevOps et déploiement.
       </div>
     </div>
   </div>
 
-  <!-- SUMMARY -->
   <div class="summary">
-    <strong>AI Engineer</strong> et <strong>Data Scientist</strong> sp&eacute;cialis&eacute; dans le d&eacute;veloppement de solutions bas&eacute;es sur l&rsquo;intelligence artificielle, les plateformes web &agrave; forte composante data et les architectures backend Python. Exp&eacute;rience dans la conception de produits de bout en bout, du prototype au d&eacute;ploiement, avec une forte orientation produit et entrepreneuriat. Fondateur de <strong>BlackBenAI</strong>, startup b&eacute;ninoise construisant l&rsquo;infrastructure IA souveraine pour l&rsquo;Afrique avec <strong>12+ projets en production</strong>. Je m&rsquo;assiste de l&rsquo;IA (opencode, Claude Code, Codex) pour acc&eacute;l&eacute;rer mon d&eacute;veloppement et mener de grands projets en toute autonomie.
+    <strong>AI Engineer</strong> et <strong>fondateur de BlackBenAI</strong>, je transforme des problèmes concrets en produits en production. J&rsquo;ai lancé et mené <strong>9 plateformes</strong> dans l&rsquo;open data, l&rsquo;agritech, l&rsquo;edtech, le commerce social, les laboratoires virtuels et les outils pour agents IA, en assumant le rôle de <strong>lead technique et produit</strong> : cadrage, architecture, priorisation, développement, qualité, déploiement et coordination des contributeurs. J&rsquo;utilise l&rsquo;IA (OpenCode, Claude Code, Codex) pour accélérer l&rsquo;exécution et piloter plusieurs projets en parallèle.
   </div>
 
-  <!-- MAIN -->
   <div class="main">
-
-    <!-- LEFT COLUMN -->
     <div class="main-left">
 
-      <!-- EXPERIENCE -->
       <div class="section">
-        <div class="section-header">Exp&eacute;rience</div>
+        <div class="section-header">Expérience</div>
 
         <div class="experience-item">
           <div class="experience-header">
             <div>
               <span class="experience-role">IA Engineer &amp; AI Product Lead</span>
-              <span class="experience-company"> &mdash; <a href="https://djeemm.com/" target="_blank" style="color:#3b82f6;text-decoration:none;">Djeemm</a></span>
+              <span class="experience-company"> &mdash; <a href="https://djeemm.com/" target="_blank">Djeemm</a></span>
             </div>
-            <span class="experience-period">2026 &mdash; Pr&eacute;sent</span>
+            <span class="experience-period">2026 &mdash; Présent</span>
           </div>
           <div class="experience-location">Remote</div>
           <ul class="experience-list">
-            <li>Con&ccedil;u et construit le moteur IA de scoring et matching de talents &mdash; l&rsquo;intelligence centrale de la plateforme de recrutement internationale.</li>
-            <li>Dirig&eacute; la strat&eacute;gie produit IA : d&eacute;finition de la roadmap ML et alignement des d&eacute;cisions techniques avec les objectifs m&eacute;tier.</li>
-            <li>D&eacute;velopp&eacute; des mod&egrave;les NLP pour le matching intelligent candidat-poste, le parsing de CV et l&rsquo;extraction de comp&eacute;tences.</li>
-            <li>Architectur&eacute; l&rsquo;infrastructure de donn&eacute;es temps r&eacute;el alimentant les recommandations IA.</li>
+            <li>Conçu et construit le moteur IA de scoring et matching de talents &mdash; l&rsquo;intelligence centrale de la plateforme de recrutement internationale.</li>
+            <li>Dirigé la stratégie produit IA : roadmap ML, arbitrage des priorités et alignement des décisions techniques avec les objectifs métier.</li>
+            <li>Développé les modèles NLP de matching candidat-poste, parsing de CV et extraction de compétences, et architecturé l&rsquo;infrastructure de données temps réel.</li>
+            <li>Coordonné produit, data et engineering ; animé les revues techniques et les standards de qualité.</li>
           </ul>
           <div class="experience-impact">Construit le cerveau IA d&rsquo;une plateforme de recrutement internationale.</div>
           <div class="experience-tags">
-            <span>AI Product Leadership</span><span>NLP</span><span>ML Architecture</span><span>System Design</span>
+            <span>AI Product Leadership</span><span>NLP</span><span>ML Architecture</span><span>System Design</span><span>Tech Reviews</span>
           </div>
         </div>
 
         <div class="experience-item">
           <div class="experience-header">
             <div>
-              <span class="experience-role">Founder &amp; CEO</span>
-              <span class="experience-company"> &mdash; <a href="https://blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;">BlackBenAI</a></span>
+              <span class="experience-role">Founder, CEO &amp; Tech Lead</span>
+              <span class="experience-company"> &mdash; <a href="https://blackbenai.com" target="_blank">BlackBenAI</a></span>
             </div>
-            <span class="experience-period">2025 &mdash; Pr&eacute;sent</span>
+            <span class="experience-period">2025 &mdash; Présent</span>
           </div>
-          <div class="experience-location">Cotonou, B&eacute;nin</div>
+          <div class="experience-location">Cotonou, Bénin</div>
           <ul class="experience-list">
-            <li>Fond&eacute; et construit BlackBenAI, startup b&eacute;ninoise d&eacute;veloppant des solutions IA souveraines pour l&rsquo;Afrique &mdash; 12+ projets en production.</li>
-            <li>Dirig&eacute; le d&eacute;veloppement de <strong>6 plateformes SaaS</strong> : LegalEase AI, GreenMetrics, FineTune AI, EduShare, SaaS Builder, AfriDataHub.</li>
-            <li>Architectur&eacute; et d&eacute;ploy&eacute; l&rsquo;infrastructure compl&egrave;te (Docker, Nginx, PostgreSQL, Redis) sur 3 VPS g&eacute;rant <strong>50+ conteneurs</strong>.</li>
-            <li>Construit des syst&egrave;mes IA de production : fine-tuning LLM (LoRA/QLoRA), RAG (BM25), computer vision (YOLO), chatbots IA.</li>
+            <li>Fondé et dirigé BlackBenAI, startup béninoise d&rsquo;IA souveraine : <strong>12+ projets en production</strong>, avec la direction technique et produit de <strong>9 plateformes</strong> (AfriDataHub, GeoLab, Opportunity Autopilot, Sikali, GreenMetric, StudLab Africa, EduShare, LaboVirtuel, SaaS-UI).</li>
+            <li>Piloté la roadmap, l&rsquo;architecture, les revues techniques, la qualité et les déploiements ; coordonné contributeurs, partenaires et parties prenantes.</li>
+            <li>Architecturé et déployé l&rsquo;infrastructure complète (Docker, Nginx, PostgreSQL, Redis) sur 3 VPS gérant <strong>50+ conteneurs</strong>.</li>
+            <li>Construit des systèmes IA de production : LLM fine-tuning (LoRA/QLoRA), RAG (BM25), computer vision (YOLO), chatbots et agents autonomes.</li>
           </ul>
-          <div class="experience-impact">Construction de l&rsquo;infrastructure IA souveraine africaine avec 12+ projets en production.</div>
+          <div class="experience-impact">Direction technique et produit d&rsquo;un portefeuille de 9 plateformes IA et SaaS en production.</div>
           <div class="experience-tags">
-            <span>Founder</span><span>AI Product Strategy</span><span>Full-Stack Architecture</span><span>DevOps</span><span>Team Leadership</span>
+            <span>Founder</span><span>Tech Leadership</span><span>Product Strategy</span><span>Full-Stack Architecture</span><span>DevOps</span><span>Team Coordination</span>
           </div>
         </div>
 
@@ -435,17 +555,17 @@ body {
           <div class="experience-header">
             <div>
               <span class="experience-role">Data Scientist &amp; Fullstack Developer</span>
-              <span class="experience-company"> &mdash; <a href="https://cosmolabhub.space/" target="_blank" style="color:#3b82f6;text-decoration:none;">CosmoLAB Hub</a></span>
+              <span class="experience-company"> &mdash; <a href="https://cosmolabhub.space/" target="_blank">CosmoLAB Hub</a></span>
             </div>
             <span class="experience-period">Avr 2024 &mdash; 2026</span>
           </div>
-          <div class="experience-location">B&eacute;nin (Sur site)</div>
+          <div class="experience-location">Bénin (Sur site)</div>
           <ul class="experience-list">
-            <li>D&eacute;velopp&eacute; des algorithmes IA et pipelines de donn&eacute;es pour des projets multi-domaines (climat, sant&eacute;, fintech).</li>
-            <li>Construit des applications fullstack int&eacute;grant data science et interfaces web modernes.</li>
-            <li>Optimis&eacute; les syst&egrave;mes de base de donn&eacute;es pour le traitement et l&rsquo;analytique &agrave; grande &eacute;chelle.</li>
+            <li>Développé des algorithmes IA et pipelines de données multi-domaines (climat, santé, fintech).</li>
+            <li>Construit des applications full-stack intégrant data science et interfaces web modernes.</li>
+            <li>Optimisé les bases de données pour le traitement et l&rsquo;analytique à grande échelle.</li>
           </ul>
-          <div class="experience-impact">Conduit l&rsquo;innovation data-driven &agrave; travers les gammes de produits.</div>
+          <div class="experience-impact">Conduit l&rsquo;innovation data-driven à travers les gammes de produits.</div>
           <div class="experience-tags">
             <span>Data Science</span><span>Fullstack</span><span>AI Algorithms</span><span>Database Administration</span>
           </div>
@@ -454,20 +574,20 @@ body {
         <div class="experience-item">
           <div class="experience-header">
             <div>
-              <span class="experience-role">D&eacute;veloppeur Fullstack</span>
+              <span class="experience-role">Développeur Fullstack</span>
               <span class="experience-company"> &mdash; Freelance</span>
             </div>
             <span class="experience-period">2023 &mdash; 2024</span>
           </div>
           <div class="experience-location">Togo (Sur site)</div>
           <ul class="experience-list">
-            <li>Livr&eacute; des sites web de production pour Tasly Togo (sant&eacute;) et Julie Soap (manufacturing).</li>
-            <li>Livraison de bout en bout : consultation client &rarr; architecture &rarr; d&eacute;veloppement &rarr; d&eacute;ploiement.</li>
-            <li>G&eacute;r&eacute; les relations clients et les d&eacute;lais de mani&egrave;re ind&eacute;pendante.</li>
+            <li>Livré des sites de production pour Tasly Togo (santé) et Julie Soap (manufacturing).</li>
+            <li>Géré les projets de bout en bout : consultation client, architecture, développement et déploiement.</li>
+            <li>Piloté les relations clients, les délais et la qualité des livrables en autonomie.</li>
           </ul>
-          <div class="experience-impact">Livr&eacute; des syst&egrave;mes de production pour de vraies entreprises.</div>
+          <div class="experience-impact">Livré des systèmes de production pour de vraies entreprises.</div>
           <div class="experience-tags">
-            <span>Web Development</span><span>Client Management</span><span>Fullstack</span>
+            <span>Web Development</span><span>Client Management</span><span>Fullstack</span><span>Delivery</span>
           </div>
         </div>
 
@@ -475,124 +595,40 @@ body {
           <div class="experience-header">
             <div>
               <span class="experience-role">Instructeur Python</span>
-              <span class="experience-company"> &mdash; Programme B&eacute;n&eacute;vole</span>
+              <span class="experience-company"> &mdash; Programme Bénévole</span>
             </div>
             <span class="experience-period">2022 &mdash; 2023</span>
           </div>
-          <div class="experience-location">B&eacute;nin (En ligne)</div>
+          <div class="experience-location">Bénin (En ligne)</div>
           <ul class="experience-list">
-            <li>Initi&eacute; <strong>100+ jeunes apprenants</strong> &agrave; la programmation via un programme communautaire gratuit.</li>
-            <li>D&eacute;velopp&eacute; le programme et le mat&eacute;riel p&eacute;dagogique pour les fondamentaux de Python.</li>
-            <li>Fourni un mentorat personnalis&eacute; aux d&eacute;veloppeurs en herbe.</li>
+            <li>Initié <strong>100+ jeunes apprenants</strong> à la programmation via un programme communautaire gratuit.</li>
+            <li>Développé le programme et le matériel pédagogique des fondamentaux de Python.</li>
+            <li>Fourni un mentorat personnalisé aux développeurs en herbe.</li>
           </ul>
-          <div class="experience-impact">Initiation de 100+ jeunes Africains &agrave; la programmation.</div>
+          <div class="experience-impact">Initiation de 100+ jeunes Africains à la programmation.</div>
           <div class="experience-tags">
             <span>Teaching</span><span>Python</span><span>Community Building</span><span>Mentorship</span>
           </div>
         </div>
       </div>
 
-      <!-- PROJECTS -->
-      <div class="section">
-        <div class="section-header">Projets Cl&eacute;s</div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://afridatahub.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">AfriDataHub</a></span>
-            <span class="project-role">&#8599; <a href="https://afridatahub.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">Plateforme open data intelligente centralisant les donn&eacute;es de <strong>54 pays africains</strong> depuis 10+ sources internationales. <strong>160+ datasets</strong> actifs avec <strong>16 000+ points de donn&eacute;es</strong>, analyse IA via Gemini, analyses pr&eacute;dictives et pipeline IA autonome avec Groq.</div>
-          <div class="project-stack">
-            <span>Django</span><span>DRF</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>Gemini</span><span>Groq</span><span>Docker</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://greenmetrics.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">GreenMetrics</a></span>
-            <span class="project-role">&#8599; <a href="https://greenmetrics.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">Plateforme SaaS d&rsquo;agriculture de pr&eacute;cision avec gestion des cultures, suivi financier, chatbot IA AgriTalk (Groq), AILab pour rapports analytiques et marketplace agricole. Syst&egrave;me d&rsquo;abonnement Free/Pro/Expert.</div>
-          <div class="project-stack">
-            <span>Django</span><span>DRF</span><span>React 19</span><span>PostgreSQL</span><span>Groq</span><span>Docker</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://finetuner.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">FineTune Platform</a></span>
-            <span class="project-role">&#8599; <a href="https://finetuner.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">SaaS enterprise-grade pour le fine-tuning de LLMs (Llama 2, Mistral, CodeLlama) via <strong>LoRA/QLoRA</strong>. Infrastructure GPU, suivi temps r&eacute;el des m&eacute;triques, syst&egrave;me de cr&eacute;dits Stripe.</div>
-          <div class="project-stack">
-            <span>Django</span><span>DRF</span><span>React 19</span><span>PostgreSQL</span><span>PyTorch</span><span>LoRA/QLoRA</span><span>Stripe</span><span>Docker</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://saasbuilder.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">SaaS Builder (Djangent)</a></span>
-            <span class="project-role">&#8599; <a href="https://saasbuilder.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">OS de g&eacute;nie logiciel agentique orchestrant <strong>4 agents IA</strong> (Architecte, D&eacute;veloppeur, Testeur, Planificateur) pour transformer une intention m&eacute;tier en logiciel pr&ecirc;t pour la production. Ex&eacute;cution isol&eacute;e en sandbox Docker.</div>
-          <div class="project-stack">
-            <span>Django</span><span>DRF</span><span>React 19</span><span>TypeScript</span><span>PostgreSQL</span><span>Ollama</span><span>Gemini</span><span>Docker</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://edulab.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">EduLab Africa</a></span>
-            <span class="project-role">&#8599; <a href="https://edulab.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">Plateforme &eacute;ducative compl&egrave;te avec tuteur IA (4 mod&egrave;les LLM), mentorat, gamification, Atlas 3D, laboratoire de code collaboratif et simulateur de physique.</div>
-          <div class="project-stack">
-            <span>Django</span><span>React 19</span><span>TypeScript</span><span>PostgreSQL</span><span>Redis</span><span>Three.js</span><span>Gemini</span><span>Groq</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://labovirtuel.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">Virtual Labo Chimique</a></span>
-            <span class="project-role">&#8599; <a href="https://labovirtuel.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">Laboratoire de chimie virtuel <strong>3D</strong> avec 8 mod&egrave;les GLB, <strong>121+ substances</strong>, observations IA, support de <strong>5 langues</strong>, mode PWA hors-ligne et gestion de classes.</div>
-          <div class="project-stack">
-            <span>Django</span><span>React 18</span><span>Three.js</span><span>R3F</span><span>PostgreSQL</span><span>Groq</span><span>i18next</span><span>Docker</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://edushare.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">EduShare</a></span>
-            <span class="project-role">&#8599; <a href="https://edushare.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">Plateforme de partage de PDF avec assistant IA RAG <strong>BM25 z&eacute;ro-d&eacute;pendance</strong>. Extraction, chunking et recherche intelligente sans FAISS ni vector DB.</div>
-          <div class="project-stack">
-            <span>Django</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>RAG BM25</span><span>Groq</span><span>Docker</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-header">
-            <span class="project-title"><a href="https://legaleaseai.blackbenai.com" target="_blank" style="color:#0f172a;text-decoration:none;">LegalEase AI</a></span>
-            <span class="project-role">&#8599; <a href="https://legaleaseai.blackbenai.com" target="_blank" style="color:#3b82f6;text-decoration:none;font-size:11px;">Voir</a></span>
-          </div>
-          <div class="project-desc">Analyseur automatique de documents juridiques (CGU, politiques de confidentialit&eacute;) via IA multi-mod&egrave;le avec fallback. Score de lisibilit&eacute; et niveau de risque.</div>
-          <div class="project-stack">
-            <span>Django</span><span>React 19</span><span>PostgreSQL</span><span>Ollama</span><span>BeautifulSoup</span><span>Docker</span>
-          </div>
-        </div>
-      </div>
-
     </div>
 
-    <!-- RIGHT COLUMN -->
     <div class="main-right">
 
-      <!-- SKILLS -->
       <div class="section">
-        <div class="section-header">Comp&eacute;tences</div>
+        <div class="section-header">Leadership &amp; Management</div>
+        <ul class="lead-list">
+          <li><strong>Direction technique et produit</strong> de 9 plateformes, du cadrage au déploiement.</li>
+          <li><strong>Priorisation de la roadmap</strong> et arbitrage entre impact métier, dette technique et délais.</li>
+          <li><strong>Architecture et revues techniques</strong> : standards de qualité, sécurité et maintenabilité.</li>
+          <li><strong>Pilotage de la delivery</strong> : planning, déploiements, performance et fiabilité.</li>
+          <li><strong>Coordination</strong> des contributeurs, partenaires et parties prenantes.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-header">Compétences</div>
 
         <div class="skills-category">
           <div class="skills-category-title">Langages</div>
@@ -611,7 +647,7 @@ body {
         <div class="skills-category">
           <div class="skills-category-title">Backend</div>
           <div class="skills-tags">
-            <span>Django</span><span>FastAPI</span><span>REST API Design</span><span>Node.js</span>
+            <span>Django</span><span>DRF</span><span>FastAPI</span><span>REST API Design</span><span>Node.js</span>
           </div>
         </div>
 
@@ -630,122 +666,239 @@ body {
         </div>
 
         <div class="skills-category">
-          <div class="skills-category-title">Product &amp; Leadership</div>
+          <div class="skills-category-title">Produit &amp; Management</div>
           <div class="skills-tags">
-            <span>System Architecture</span><span>Product Strategy</span><span>Tech Leadership</span><span>AI Product Design</span><span>Startup Building</span>
+            <span>System Architecture</span><span>Product Strategy</span><span>Tech Leadership</span><span>Roadmap &amp; Priorisation</span><span>Delivery Management</span><span>AI Product Design</span><span>Startup Building</span>
           </div>
         </div>
       </div>
 
-      <!-- EDUCATION -->
       <div class="section">
         <div class="section-header">Formation</div>
 
         <div class="education-item">
           <div class="education-school">IFRI &mdash; Institut de Formation et de Recherche en Informatique</div>
-          <div class="education-detail">Abomey-Calavi, B&eacute;nin &bull; 2022 &mdash; 2023</div>
-          <div class="education-detail" style="margin-top:2px;font-size:10px;color:#475569;line-height:1.5;">
-            Premi&egrave;re ann&eacute;e en G&eacute;nie Logiciel avec une sp&eacute;cialisation en Data Science.<br>
-            Acquisition de comp&eacute;tences en programmation, d&eacute;veloppement web, machine learning et math&eacute;matiques appliqu&eacute;es.
-          </div>
-        </div>
-
-        <div class="education-item" style="margin-top:8px;">
-          <div class="education-school">Baccalaur&eacute;at Scientifique &mdash; S&eacute;rie D</div>
-          <div class="education-detail">CEG Davi&eacute; &bull; Porto-Novo, B&eacute;nin &bull; 2023</div>
-          <div class="education-detail" style="margin-top:2px;font-size:10px;color:#475569;">
-            Sp&eacute;cialisation en Math&eacute;matiques, Physique-Chimie, Sciences de la Vie et de la Terre.
-          </div>
-        </div>
-      </div>
-
-      <!-- CERTIFICATIONS -->
-      <div class="section">
-        <div class="section-header">Certifications</div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://freecodecamp.org/certification/marino_atohoun/scientific-computing-with-python-v7" target="_blank" style="color:#2563eb;text-decoration:none;">Scientific Computing with Python</a></span>
-          <span class="cert-issuer">FreeCodeCamp</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://freecodecamp.org/certification/marino_atohoun/data-analysis-with-python-v7" target="_blank" style="color:#2563eb;text-decoration:none;">Data Analysis With Python</a></span>
-          <span class="cert-issuer">FreeCodeCamp</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://www.freecodecamp.org/certification/marino_atohoun/college-algebra-with-python-v8" target="_blank" style="color:#2563eb;text-decoration:none;">College Algebra with Python</a></span>
-          <span class="cert-issuer">FreeCodeCamp</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://www.linkedin.com/learning/certificates/233488829575153682e6aa8a6ee10741c11115aa2f034936f54af8e3d7c75aca" target="_blank" style="color:#2563eb;text-decoration:none;">Scikit-learn pour le ML</a></span>
-          <span class="cert-issuer">LinkedIn</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://api2.sololearn.com/v2/certificates/CC-XXBHCZM2/image/png" target="_blank" style="color:#2563eb;text-decoration:none;">Python Developer</a></span>
-          <span class="cert-issuer">Sololearn</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://api2.sololearn.com/v2/certificates/CC-2QZEPXTG/image/png" target="_blank" style="color:#2563eb;text-decoration:none;">Data Programming</a></span>
-          <span class="cert-issuer">Sololearn</span>
-        </div>
-        <div class="cert-item">
-          <span class="cert-title"><a href="https://openclassrooms.com/fr/course-certificates/2015564943" target="_blank" style="color:#2563eb;text-decoration:none;">Initiation &agrave; l&rsquo;IA</a></span>
-          <span class="cert-issuer">OpenClassrooms</span>
-        </div>
-      </div>
-
-      <!-- RÉFÉRENCES -->
-      <div class="section">
-        <div class="section-header">R&eacute;f&eacute;rences</div>
-
-        <div class="education-item" style="margin-bottom:8px;">
-          <div class="education-school">Thierry Martial TCHANGOLE</div>
-          <div style="font-size:10px;color:#475569;line-height:1.6;margin-top:4px;">
-            <a href="https://www.linkedin.com/in/thierry-tchangole/" target="_blank" style="color:#2563eb;text-decoration:none;">LinkedIn</a><br>
-            +229 66 73 11 43<br>
-            thierry.tchangole@spacegeneration.org
-          </div>
+          <div class="education-detail">Abomey-Calavi, Bénin &bull; 2022 &mdash; 2023</div>
+          <div class="education-detail">Première année en Génie Logiciel, spécialisation Data Science. Programmation, développement web, machine learning et mathématiques appliquées.</div>
         </div>
 
         <div class="education-item">
-          <div class="education-school">Pascal OHOUNLOME</div>
-          <div style="font-size:10px;color:#475569;line-height:1.6;margin-top:4px;">
-            CEO &mdash; Djeemm<br>
-            <a href="https://www.linkedin.com/in/pascal-ohounlome-7a8892112/" target="_blank" style="color:#2563eb;text-decoration:none;">LinkedIn</a><br>
-            +33 6 34 66 85 28<br>
-            pascalohounlome@gmail.com
-          </div>
+          <div class="education-school">Baccalauréat Scientifique &mdash; Série D</div>
+          <div class="education-detail">CEG Davié &bull; Porto-Novo, Bénin &bull; 2023</div>
+          <div class="education-detail">Mathématiques, Physique-Chimie, Sciences de la Vie et de la Terre.</div>
         </div>
       </div>
 
-      <!-- LOISIRS -->
-      <div class="section">
-        <div class="section-header">Loisirs</div>
-        <div class="skills-tags">
-          <span>Musique</span><span>Cin&eacute;ma</span><span>Sport</span><span>Voyage</span>
-        </div>
-      </div>
-
-      <!-- LANGUES -->
       <div class="section">
         <div class="section-header">Langues</div>
-        <div class="skills-tags">
-          <span>Fran&ccedil;ais (Natif)</span>
+        <div class="mini-tags">
+          <span>Français (Natif)</span>
           <span>Anglais (Professionnel)</span>
-        </div>
-      </div>
-
-      <!-- LINKS -->
-      <div class="section">
-        <div class="section-header">Liens</div>
-        <div class="links">
-          <a href="https://github.com/MarinoATOHOUN">&#128279; GitHub &mdash; github.com/MarinoATOHOUN</a>
-          <a href="https://www.linkedin.com/in/marino-atohoun">&#128279; LinkedIn &mdash; linkedin.com/in/marino-atohoun</a>
-          <a href="https://www.marinoatohoun.tech/">&#128279; Portfolio &mdash; marinoatohoun.tech</a>
         </div>
       </div>
 
     </div>
   </div>
+</div>
 
+<!-- ============================ PAGE 2 ============================ -->
+<div class="page page-2">
+
+  <div class="page2-top">
+    <div>
+      <h2>Marino <span>ATOHOUN</span> &mdash; Projets &amp; réalisations</h2>
+      <div class="sub">9 plateformes conçues et menées de bout en bout &bull; Rôle de lead technique et produit sur chacune</div>
+    </div>
+    <span class="badge">Portfolio 2025 &mdash; 2026</span>
+  </div>
+
+  <div class="page2-body">
+
+    <div class="projects-intro">
+      <strong>Mon rôle sur ces projets :</strong> cadrage du besoin, architecture technique, choix de la stack, développement full-stack, conception des systèmes IA, qualité, sécurité, déploiement et amélioration continue. En parallèle : priorisation produit, coordination des contributeurs et communication avec les parties prenantes.
+    </div>
+
+    <div class="section">
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://afridatahub.blackbenai.com" target="_blank">AfriDataHub</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Plateforme open data pour <strong>54 pays africains</strong> : 160+ datasets, 16 000+ points de données, analyse IA et pipeline autonome.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> architecture data/IA, intégration de 10+ sources, pipeline Gemini/Groq, carte SVG, déploiement Docker.</div>
+          <div class="project-stack"><span>Django</span><span>DRF</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>Gemini</span><span>Groq</span><span>Docker</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://maths.labovirtuel.com" target="_blank">GeoLab Interactive</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Laboratoire de géométrie 2D/3D dans le navigateur : <strong>35 outils</strong>, 10 solides, tuteur IA Euclide et exports PDF/SVG/GeoGebra.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> moteur géométrique temps réel, rendu 3D, tuteur IA, exports académiques, PWA.</div>
+          <div class="project-stack"><span>React</span><span>Three.js</span><span>SVG</span><span>AI Tutor</span><span>GeoGebra</span><span>PWA</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://opportunityos.blackbenai.com" target="_blank">Opportunity Autopilot</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Pilote d&rsquo;opportunités pour startups africaines : découverte, scoring, rédaction de candidatures et validation humaine.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> pipeline multi-sources, agents IA, RAG avec citations, workflow d&rsquo;approbation et piste d&rsquo;audit.</div>
+          <div class="project-stack"><span>Django</span><span>DRF</span><span>React</span><span>PostgreSQL</span><span>AI Agents</span><span>RAG</span><span>Docker</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://sikali.shop" target="_blank">Sikali</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Commerce social béninois : recommandations transformées en <strong>ventes traçables</strong>, commission 8&ndash;12 %, paiement sous 7 jours.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> marketplace, tracking d&rsquo;affiliation, calcul des commissions, Mobile Money, pilotage du pilote Cotonou.</div>
+          <div class="project-stack"><span>React</span><span>Tailwind CSS</span><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>Mobile Money</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://greenmetrics.blackbenai.com" target="_blank">GreenMetric</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">SaaS agricole : cultures, récoltes, dépenses et tableau de bord, avec <strong>rapports IA</strong> et conseiller agricole.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> architecture SaaS, modèle de données agricole, dashboard, IA Groq, exports CSV, abonnements.</div>
+          <div class="project-stack"><span>Django</span><span>DRF</span><span>React</span><span>PostgreSQL</span><span>Groq</span><span>Tailwind CSS</span><span>Docker</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://edulab.blackbenai.com" target="_blank">StudLab Africa</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Écosystème edtech : laboratoires virtuels, <strong>50+ outils</strong>, mentors, forum, cours et opportunités pour 5 000+ apprenants.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> architecture edtech, tuteur IA, outils interactifs, communauté, gestion des mentors et des contenus.</div>
+          <div class="project-stack"><span>Django</span><span>DRF</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>Channels</span><span>Three.js</span><span>Gemini</span><span>Groq</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://edushare.blackbenai.com" target="_blank">EduShare</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Plateforme de PDF éducatifs avec assistant <strong>RAG BM25</strong>, prévisualisation, recherche et réponses sourcées.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> extraction PDF, chunking, moteur BM25, API, recherche, modération et expérience documentaire.</div>
+          <div class="project-stack"><span>Django</span><span>DRF</span><span>React 19</span><span>PostgreSQL</span><span>Redis</span><span>RAG BM25</span><span>Groq</span><span>Docker</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://chimie.labovirtuel.com" target="_blank">LaboVirtuel</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Laboratoire de chimie virtuel : <strong>119 substances</strong>, réactions simulées, assistant IA et tableau périodique interactif.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> simulation de réactions, rendu 3D, assistant IA, PWA multilingue, gestion de classes.</div>
+          <div class="project-stack"><span>Django</span><span>DRF</span><span>React</span><span>Three.js</span><span>R3F</span><span>Groq</span><span>i18next</span><span>PWA</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <span class="project-title"><a href="https://saasui.cloud" target="_blank">SaaS-UI</a></span>
+            <span class="project-role-badge">Lead tech &amp; produit</span>
+          </div>
+          <div class="project-desc">Design system éditable qui génère CSS/Tailwind/TS/JSON/Markdown et un <strong>prompt prêt pour les agents IA</strong>.</div>
+          <div class="project-scope"><strong>Périmètre :</strong> éditeur local-first, exports déterministes, MCP, architecture cloud, collaboration et agent de design.</div>
+          <div class="project-stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span><span>Tailwind CSS</span><span>Django</span><span>PostgreSQL</span><span>MCP</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="workstyle">
+      <div class="section-header">Gouvernance &amp; delivery</div>
+      <div class="workstyle-grid">
+        <div class="workstyle-card">
+          <div class="workstyle-title">Pilotage produit</div>
+          <p>Roadmap, périmètre MVP et arbitrage entre impact métier, dette technique et délais ; alignement des parties prenantes.</p>
+        </div>
+        <div class="workstyle-card">
+          <div class="workstyle-title">Direction technique</div>
+          <p>Architecture, choix de stack, revues de code, standards de qualité et de sécurité, mise en production des systèmes IA.</p>
+        </div>
+        <div class="workstyle-card">
+          <div class="workstyle-title">Management &amp; delivery</div>
+          <p>Coordination des contributeurs, planning, déploiements, fiabilité, documentation et montée en compétences.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+
+      <div>
+        <div class="section-header">Certifications</div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://freecodecamp.org/certification/marino_atohoun/scientific-computing-with-python-v7" target="_blank">Scientific Computing with Python</a></span>
+          <span class="cert-issuer">FreeCodeCamp</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://freecodecamp.org/certification/marino_atohoun/data-analysis-with-python-v7" target="_blank">Data Analysis With Python</a></span>
+          <span class="cert-issuer">FreeCodeCamp</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://www.freecodecamp.org/certification/marino_atohoun/college-algebra-with-python-v8" target="_blank">College Algebra with Python</a></span>
+          <span class="cert-issuer">FreeCodeCamp</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://www.linkedin.com/learning/certificates/233488829575153682e6aa8a6ee10741c11115aa2f034936f54af8e3d7c75aca" target="_blank">Scikit-learn pour le Machine Learning</a></span>
+          <span class="cert-issuer">LinkedIn</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://api2.sololearn.com/v2/certificates/CC-XXBHCZM2/image/png" target="_blank">Python Developer</a></span>
+          <span class="cert-issuer">Sololearn</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://api2.sololearn.com/v2/certificates/CC-2QZEPXTG/image/png" target="_blank">Data Programming</a></span>
+          <span class="cert-issuer">Sololearn</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title"><a href="https://openclassrooms.com/fr/course-certificates/2015564943" target="_blank">Initiation à l&rsquo;IA</a></span>
+          <span class="cert-issuer">OpenClassrooms</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header">Références</div>
+        <div class="ref-item">
+          <div class="ref-name">Thierry Martial TCHANGOLE</div>
+          <div class="ref-detail">
+            <a href="https://www.linkedin.com/in/thierry-tchangole/" target="_blank">LinkedIn</a> &bull; +229 66 73 11 43<br>
+            thierry.tchangole@spacegeneration.org
+          </div>
+        </div>
+        <div class="ref-item">
+          <div class="ref-name">Pascal OHOUNLOME</div>
+          <div class="ref-detail">
+            CEO &mdash; Djeemm<br>
+            <a href="https://www.linkedin.com/in/pascal-ohounlome-7a8892112/" target="_blank">LinkedIn</a> &bull; +33 6 34 66 85 28<br>
+            pascalohounlome@gmail.com
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:12px;">Liens</div>
+        <div class="links">
+          <a href="https://github.com/MarinoATOHOUN">GitHub &mdash; github.com/MarinoATOHOUN</a>
+          <a href="https://www.linkedin.com/in/marino-atohoun">LinkedIn &mdash; linkedin.com/in/marino-atohoun</a>
+          <a href="https://www.marinoatohoun.tech/">Portfolio &mdash; marinoatohoun.tech</a>
+        </div>
+
+        <div class="section-header" style="margin-top:12px;">Loisirs</div>
+        <div class="mini-tags">
+          <span>Musique</span><span>Cinéma</span><span>Sport</span><span>Voyage</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </div>
 
 </body>
