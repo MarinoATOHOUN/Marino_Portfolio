@@ -73,7 +73,7 @@ export const projects = [
       '/images/projects/opportunityos-alt.webp',
     ],
     links: {
-      site: 'https://opportunityos.blackbenai.com',
+      site: 'https://digit-opportunity.com',
     },
     metrics: [
       { label: 'Pipeline', value: 'Unified' },
@@ -156,7 +156,7 @@ export const projects = [
     ],
     links: {
       github: 'https://github.com/HypeeFun',
-      site: 'https://edulab.blackbenai.com',
+      site: 'https://edulab-africa.com',
     },
     metrics: [
       { label: 'Learners', value: '5,000+' },
