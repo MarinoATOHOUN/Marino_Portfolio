@@ -238,7 +238,36 @@ renvoie `{ "reply": "...", "language": "en" }` et le modèle répond en anglais.
 
 ---
 
-## 7. Points non traités ou volontairement exclus
+## 7. Déploiement et vérification en production
+
+- Commit : `e92a42b` — `feat(i18n): complete fr/en/es localization and enforce checks`
+- Push sur `origin/main` : réussi.
+- Déploiement Vercel : état GitHub `success`, « Deployment has completed ».
+- Bundle de production observé : `/assets/index-Bmk53Q7i.js`.
+- `https://www.marinoatohoun.tech/` répond avec `<html lang="fr">`.
+- Le bundle contient bien les nouvelles chaînes : « Mon CV », « La Historia
+  Detrás de la Construcción », « Intégration d’API », « Años de experiencia »,
+  « Liderazgo Técnico ».
+
+Vérification de l’API déployée, sans appel au modèle :
+
+```bash
+curl -s -X POST https://www.marinoatohoun.tech/api/chat \
+  -H 'Content-Type: application/json' \
+  -H 'Accept-Language: en' \
+  -d '{"messages":"invalid"}'
+# {"error":"messages array is required","language":"en"}
+
+curl -s -X POST https://www.marinoatohoun.tech/api/chat \
+  -H 'Content-Type: application/json' \
+  -H 'Accept-Language: es-ES,es;q=0.9' \
+  -d '{"messages":"invalid"}'
+# {"error":"messages array is required","language":"es"}
+```
+
+La lecture d’`Accept-Language` est donc active en production.
+
+## 8. Points non traités ou volontairement exclus
 
 - **Noms propres et marques** : Marino ATOHOUN, BlackBenAI, AfriDataHub, Donumi,
   Storya, Évivi, Hypee, CosmoLAB Hub, Djeemm, etc.
@@ -266,7 +295,7 @@ renvoie `{ "reply": "...", "language": "en" }` et le modèle répond en anglais.
 
 ---
 
-## 8. Pattern réutilisable
+## 9. Pattern réutilisable
 
 Pour ajouter un texte dans ce projet :
 
