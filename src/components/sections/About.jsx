@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { Cpu, Code, Rocket, Users, Quote, ArrowRight, Sparkles, ChevronRight, Terminal, Binary, MapPin, Calendar, Award, Eye, Zap } from 'lucide-react'
 import DataCurve from '@/components/effects/DataCurve'
@@ -18,7 +18,7 @@ function GlowOrb({ className }) {
   )
 }
 
-function AnimatedNumber({ value, isVisible }) {
+function AnimatedNumber({ value }) {
   const [count, setCount] = useState(0)
   const num = value.replace('+', '')
   const suffix = value.includes('+') ? '+' : ''
@@ -74,7 +74,8 @@ function StatCard({ stat, i, isVisible }) {
   )
 }
 
-function StoryBlock({ text, index, isVisible, total, type }) {
+function StoryBlock({ text, index, isVisible, type }) {
+  const { t } = useTranslation()
   const variants = {
     hidden: { opacity: 0, x: index % 2 === 0 ? -20 : 20, y: 20 },
     visible: { opacity: 1, x: 0, y: 0 },
@@ -97,7 +98,7 @@ function StoryBlock({ text, index, isVisible, total, type }) {
           <div className="flex-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/8 border border-blue-500/15 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              <span className="text-[10px] font-medium text-blue-400/80 uppercase tracking-wider">01 · Introduction</span>
+              <span className="text-[10px] font-medium text-blue-400/80 uppercase tracking-wider">{t('about.introBadge')}</span>
             </div>
             <p className="text-lg sm:text-xl text-muted-foreground/80 font-medium leading-relaxed">
               <span className="text-blue-400/50 font-mono text-sm">{'<'}</span>
@@ -127,7 +128,7 @@ function StoryBlock({ text, index, isVisible, total, type }) {
           <div className="flex-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/8 border border-emerald-500/15 mb-3">
               <Terminal size={10} className="text-emerald-400" />
-              <span className="text-[10px] font-medium text-emerald-400/80 uppercase tracking-wider">04 · Augmented Development</span>
+              <span className="text-[10px] font-medium text-emerald-400/80 uppercase tracking-wider">{t('about.aiBadge')}</span>
             </div>
             <div className="p-4 sm:p-5 rounded-xl border border-emerald-500/10 bg-gradient-to-br from-emerald-500/[0.03] to-blue-500/[0.02] group hover:border-emerald-500/20 transition-all duration-300">
               <div className="flex items-start gap-3">
@@ -167,6 +168,7 @@ function StoryBlock({ text, index, isVisible, total, type }) {
 }
 
 function PhotoReveal({ isVisible }) {
+  const { t } = useTranslation()
   return (
     <motion.div
       initial={{ opacity: 0, x: -40 }}
@@ -199,7 +201,7 @@ function PhotoReveal({ isVisible }) {
               src={profilePicture}
               loading="lazy"
               decoding="async"
-              alt="Mahouli Marino ATOHOUN"
+              alt={t('about.imageAlt')}
               className="w-full h-full object-cover object-top scale-100 group-hover:scale-[1.03] transition-transform duration-700 ease-out"
             />
           </div>
@@ -219,11 +221,11 @@ function PhotoReveal({ isVisible }) {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              <span className="text-[10px] font-medium text-emerald-400/80">Disponible</span>
+              <span className="text-[10px] font-medium text-emerald-400/80">{t('common.available')}</span>
             </div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/[0.06]">
               <MapPin size={10} className="text-gray-500" />
-              <span className="text-[10px] text-gray-400">Cotonou, Bénin</span>
+              <span className="text-[10px] text-gray-400">{t('common.location')}</span>
             </div>
           </motion.div>
         </div>
@@ -265,12 +267,7 @@ export default function About() {
   const journey = t('about.journey', { returnObjects: true })
   const paragraphs = t('about.paragraphs', { returnObjects: true })
 
-  const stats = [
-    { value: '3+', label: 'Années d\'expérience' },
-    { value: '15+', label: 'Projets livrés' },
-    { value: '4', label: 'Produits fondés' },
-    { value: '100+', label: 'Étudiants formés' },
-  ]
+  const stats = t('about.stats', { returnObjects: true })
 
   return (
     <section
@@ -336,7 +333,7 @@ export default function About() {
               <div className="flex items-center gap-3">
                 <span className="h-px flex-1 bg-gradient-to-r from-blue-500/20 to-transparent" />
                 <Sparkles size={12} className="text-blue-400/30" />
-                <span className="text-[10px] font-semibold text-blue-400/50 tracking-widest uppercase">Mesures</span>
+                <span className="text-[10px] font-semibold text-blue-400/50 tracking-widest uppercase">{t('about.measuresLabel')}</span>
                 <Sparkles size={12} className="text-blue-400/30" />
                 <span className="h-px flex-1 bg-gradient-to-l from-blue-500/20 to-transparent" />
               </div>
@@ -359,7 +356,7 @@ export default function About() {
               <div className="flex items-center gap-3">
                 <span className="h-px flex-1 bg-gradient-to-r from-blue-500/20 to-transparent" />
                 <Sparkles size={12} className="text-blue-400/30" />
-                <span className="text-[10px] font-semibold text-blue-400/50 tracking-widest uppercase">Domaines</span>
+                <span className="text-[10px] font-semibold text-blue-400/50 tracking-widest uppercase">{t('about.domainsLabel')}</span>
                 <Sparkles size={12} className="text-blue-400/30" />
                 <span className="h-px flex-1 bg-gradient-to-l from-blue-500/20 to-transparent" />
               </div>

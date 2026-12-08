@@ -47,7 +47,7 @@ export default function Navbar({ activeSection, onNavClick }) {
             onClick={() => onNavClick('hero')}
             className="text-xl font-bold tracking-tight"
           >
-<span className="text-white/90">MA</span><span className="text-blue-400">.</span>
+<span className="text-white/90">{t('nav.logo').replace('.', '')}</span><span className="text-blue-400">.</span>
           </button>
 
           {/* Desktop nav */}

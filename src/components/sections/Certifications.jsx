@@ -155,7 +155,7 @@ export default function Certifications() {
             >
               <button
                 type="button"
-                aria-label="Close"
+                aria-label={t('common.close')}
                 onClick={() => setSelected(null)}
                 className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-black/40 text-gray-400 hover:text-white hover:border-white/20 transition-colors"
               >

@@ -1,3 +1,5 @@
+/* eslint-env node */
+/* global process */
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
@@ -67,17 +69,33 @@ Keep your answers relatively concise but informative. Always answer as if you ar
 
 Below is the up-to-date data from the live site — use it to answer questions about current projects, skills, experience, and certifications:`
 
+// Locale supporté par le portfolio. Le client envoie Accept-Language à chaque
+// requête ; on le relit ici pour que l'API reste utilisable hors du navigateur.
+const SUPPORTED_LANGUAGES = ['fr', 'en', 'es']
+const LANGUAGE_NAMES = { fr: 'French', en: 'English', es: 'Spanish' }
+
+function resolveLanguage(header) {
+  const requested = String(header || '')
+    .split(',')
+    .map((part) => part.trim().split(';')[0].toLowerCase())
+  const match = requested.find((code) => SUPPORTED_LANGUAGES.includes(code.split('-')[0]))
+  return match ? match.split('-')[0] : 'fr'
+}
+
 app.post('/api/chat', async (req, res) => {
+  const language = resolveLanguage(req.headers['accept-language'])
+
   try {
     const { messages, siteData } = req.body
 
     if (!messages || !Array.isArray(messages)) {
-      return res.status(400).json({ error: 'messages array is required' })
+      return res.status(400).json({ error: 'messages array is required', language })
     }
 
-    const systemContent = siteData
-      ? `${BASE_SYSTEM_PROMPT}\n\n${siteData}`
-      : BASE_SYSTEM_PROMPT
+    const systemContent = [
+      siteData ? `${BASE_SYSTEM_PROMPT}\n\n${siteData}` : BASE_SYSTEM_PROMPT,
+      `Always answer in ${LANGUAGE_NAMES[language]}, regardless of the language of the question.`,
+    ].join('\n\n')
 
     const fullMessages = [
       { role: 'system', content: systemContent },
@@ -97,7 +115,7 @@ app.post('/api/chat', async (req, res) => {
 
         const reply = response.choices?.[0]?.message?.content
         if (reply) {
-          return res.json({ reply })
+          return res.json({ reply, language })
         }
       } catch (err) {
         lastError = err
@@ -109,6 +127,7 @@ app.post('/api/chat', async (req, res) => {
     res.status(503).json({
       error: 'All AI models are currently unavailable. Please try again later.',
       detail: lastError?.message || 'Unknown error',
+      language,
     })
   } catch (err) {
     console.error(`[${new Date().toISOString()}] Unhandled error in /api/chat:`, err.stack)
@@ -116,6 +135,8 @@ app.post('/api/chat', async (req, res) => {
   }
 })
 
+// Express identifies error handlers by their four arguments.
+// eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   console.error(`[${new Date().toISOString()}] Global error:`, err.stack)
   res.status(500).json({ error: 'Internal server error' })

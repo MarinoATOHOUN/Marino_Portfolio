@@ -24,10 +24,10 @@ const LAYER_TOP = 18
 const LAYER_BOTTOM = 78
 const X_MARGIN = 13.5
 
-function layerLabel(index, total) {
-  if (index === 0) return 'Entrée'
-  if (index === total - 1) return 'Sortie'
-  return 'Cachée'
+function layerLabel(t, index, total) {
+  if (index === 0) return t('skillsDetail.layerInput')
+  if (index === total - 1) return t('skillsDetail.layerOutput')
+  return t('skillsDetail.layerHidden')
 }
 
 export default function SkillsDetail() {
@@ -178,7 +178,7 @@ export default function SkillsDetail() {
                     className="transition-all duration-300"
                     style={{ fontFamily: 'system-ui, sans-serif' }}
                   >
-                    {layerLabel(li, numLayers)}
+                    {layerLabel(t, li, numLayers)}
                   </text>
                 </g>
               ))}
@@ -318,7 +318,7 @@ export default function SkillsDetail() {
           transition={{ duration: 0.5, delay: 0.8 }}
           className="text-center text-xs text-gray-600 mt-4"
         >
-          Survolez un n&oelig;ud pour explorer la synapse &mdash; {nodes.length} technologies dans {numLayers} couches interconnect&eacute;es
+          {t('skillsDetail.footerHint', { count: nodes.length, layers: numLayers })}
         </motion.p>
       </div>
     </section>

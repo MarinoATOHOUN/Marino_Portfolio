@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="text-center sm:text-left">
             <span className="text-lg font-bold tracking-tight text-white/80">
-              MA<span className="text-blue-400">.</span>
+              {t('footer.logo').replace('.', '')}<span className="text-blue-400">.</span>
             </span>
             <p className="mt-1 text-xs text-gray-600 max-w-xs">
               {t('footer.tagline')}

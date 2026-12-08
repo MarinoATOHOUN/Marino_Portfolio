@@ -34,7 +34,7 @@
     "resume": "CV / Resume",
     "stats": [
       {
-        "value": "3+",
+        "value": "4+",
         "label": "Years Building"
       },
       {
@@ -47,11 +47,6 @@
       }
     ],
     "location": "Cotonou, Benin",
-    "terminalTitle": "system.sh",
-    "terminalWhoami": "whoami",
-    "terminalUsername": "marino_atohoun",
-    "terminalStatus": "status",
-    "terminalResponse": "building_african_ai",
     "socialLinks": {
       "email": "Email",
       "github": "GitHub",
@@ -59,6 +54,38 @@
       "whatsapp": "WhatsApp",
       "phone": "Phone",
       "website": "Portfolio"
+    },
+    "terminal": {
+      "filename": "african-gpt-175b — distributed_training.sh",
+      "filenameShort": "training.sh",
+      "live": "LIVE",
+      "commandTrain": "python train.py --model african-gpt-175b --epochs 8 --batch-size 512 --lr 1.2e-4",
+      "loadingDataset": "Loading dataset: african_multilingual_corpus_v4...",
+      "datasetLoaded": "Dataset loaded: 8.7B samples | 142 languages | 4.2T tokens",
+      "modelArchitecture": "Model Architecture",
+      "parameters": "Parameters: 175,284,301,056",
+      "layers": "Layers: 96 | Hidden dim: 12,288 | Heads: 96",
+      "vocab": "Vocab size: 256,000 | Context: 8,192 tokens",
+      "precision": "Precision: bfloat16 | Gradient checkpointing: ON",
+      "trainingSetup": "Training Setup",
+      "optimizer": "Optimizer: AdamW (β₁=0.9, β₂=0.95, ε=1e-8)",
+      "scheduler": "Scheduler: Cosine decay w/ warmup (2,000 steps)",
+      "weightDecay": "Weight decay: 0.1 | Gradient clipping: 1.0",
+      "distributed": "Distributed: 512× H100 80GB | Parallelism: TP+PP+DP",
+      "initializing": "Initializing distributed training on 512 GPUs...",
+      "hardwareReady": "Hardware ready — beginning training loop",
+      "epoch": "Epoch",
+      "loss": "loss",
+      "acc": "acc",
+      "valLoss": "val_loss",
+      "valAcc": "val_acc",
+      "ppl": "ppl",
+      "trainingComplete": "Training Complete",
+      "finalLoss": "Final Loss",
+      "finalAccuracy": "Final Accuracy",
+      "bestValLoss": "Best Val Loss",
+      "bestValAcc": "Best Val Acc",
+      "ready": "system.ready — african-gpt-175b trained | awaiting deployment"
     }
   },
   "about": {
@@ -120,7 +147,257 @@
         "event": "AI Engineer @ Djeemm. Building at scale. Full vision in motion.",
         "detail": "Joined Djeemm as AI Engineer & AI Product Lead, building the AI engine for an international recruitment platform — NLP models, real-time recommendations, and ML infrastructure. Meanwhile, BlackBenAI has grown to 6+ production SaaS platforms serving across multiple domains."
       }
+    ],
+    "introBadge": "01 · Introduction",
+    "aiBadge": "04 · Augmented Development",
+    "measuresLabel": "Metrics",
+    "domainsLabel": "Domains",
+    "stats": [
+      {
+        "value": "4+",
+        "label": "Years of experience"
+      },
+      {
+        "value": "15+",
+        "label": "Projects delivered"
+      },
+      {
+        "value": "4",
+        "label": "Products founded"
+      },
+      {
+        "value": "100+",
+        "label": "Students trained"
+      }
     ]
+  },
+  "tools": {
+    "sectionLabel": "Tools",
+    "title": "My Toolbox",
+    "subtitle": "The tools I use daily to build and deploy AI solutions.",
+    "list": [
+      {
+        "name": "VS Code",
+        "icon": "vscode",
+        "description": "Primary editor for Python, TypeScript, JavaScript. Fully configured for AI development."
+      },
+      {
+        "name": "Docker",
+        "icon": "docker",
+        "description": "Containerization for all my apps. Orchestrating 50+ containers in production on VPS."
+      },
+      {
+        "name": "Git & GitHub",
+        "icon": "git",
+        "description": "Version control and collaboration. CI/CD automated for all my SaaS projects."
+      },
+      {
+        "name": "Linux",
+        "icon": "linux",
+        "description": "Dev and production environment. VPS server administration on Ubuntu."
+      },
+      {
+        "name": "Jupyter Notebook",
+        "icon": "notebook",
+        "description": "Data science exploration and prototyping. Interactive notebooks for analysis and modeling."
+      },
+      {
+        "name": "Ollama",
+        "icon": "llama",
+        "description": "Local LLM inference. Open-source models for RAG, fine-tuning, and chatbots."
+      },
+      {
+        "name": "Hugging Face",
+        "icon": "huggingface",
+        "description": "Pretrained models, datasets, and NLP pipelines. Hub for all my models."
+      },
+      {
+        "name": "LangChain",
+        "icon": "workflow",
+        "description": "LLM orchestration framework. Chains, agents, tools for complex AI applications."
+      },
+      {
+        "name": "Streamlit",
+        "icon": "presentation",
+        "description": "Rapid prototyping of data science apps. Interactive Python dashboards."
+      },
+      {
+        "name": "Pandas & NumPy",
+        "icon": "table",
+        "description": "Data manipulation and analysis. DataFrames, numerical computing, ETL."
+      },
+      {
+        "name": "Scikit-learn",
+        "icon": "gauge",
+        "description": "Classic machine learning. Classification, regression, clustering, feature engineering."
+      },
+      {
+        "name": "Matplotlib & Seaborn",
+        "icon": "chart",
+        "description": "Data visualization. Statistical charts, heatmaps, dashboards."
+      },
+      {
+        "name": "TensorFlow/Keras",
+        "icon": "tf",
+        "description": "Deep learning. Neural networks, CNN, RNN, sequence models."
+      },
+      {
+        "name": "CUDA",
+        "icon": "cpu",
+        "description": "GPU computing for model training. ML performance optimization."
+      },
+      {
+        "name": "MLflow",
+        "icon": "tracking",
+        "description": "MLOps. Experiment tracking, model management, production deployment."
+      },
+      {
+        "name": "Airflow",
+        "icon": "pipeline",
+        "description": "Data pipeline orchestration. Automated and scheduled ETL workflows."
+      },
+      {
+        "name": "Groq",
+        "icon": "zap",
+        "description": "Ultra-fast LLM inference. APIs for real-time apps, chatbots, and RAG."
+      },
+      {
+        "name": "Gemini",
+        "icon": "sparkles",
+        "description": "Google Generative AI. Data analysis, vision, NLP, API integration."
+      },
+      {
+        "name": "OpenAI API",
+        "icon": "openai",
+        "description": "GPT-4, embeddings, fine-tuning. Integrated into my SaaS products."
+      },
+      {
+        "name": "Postman",
+        "icon": "globe",
+        "description": "REST API testing and documentation. Test collections for all Django APIs."
+      },
+      {
+        "name": "Nginx",
+        "icon": "server",
+        "description": "Reverse proxy, load balancing, and HTTP server for production apps."
+      }
+    ],
+    "footerHint_one": "{{count}} tool — hover to pause",
+    "footerHint_other": "{{count}} tools — hover to pause"
+  },
+  "skillsDetail": {
+    "sectionLabel": "Technologies",
+    "title": "Tech Stack",
+    "subtitle": "Technologies I use to build complete products, from backend to AI.",
+    "list": [
+      {
+        "name": "Python",
+        "icon": "python",
+        "layer": 0,
+        "description": "Primary language. Data science, ML, Django/FastAPI backend, automation scripting."
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript",
+        "layer": 0,
+        "description": "Web fundamentals. ES6+, async patterns, DOM, tooling, Node.js scripts."
+      },
+      {
+        "name": "TypeScript",
+        "icon": "typescript",
+        "layer": 0,
+        "description": "Typed JavaScript for scalable apps. Strict typing, generics, DX tooling."
+      },
+      {
+        "name": "Django",
+        "icon": "django",
+        "layer": 1,
+        "description": "Backend framework for 6+ SaaS platforms. DRF, Celery, Channels, advanced ORM."
+      },
+      {
+        "name": "FastAPI",
+        "icon": "fastapi",
+        "layer": 1,
+        "description": "High-performance APIs. Async, Pydantic validation, automatic documentation."
+      },
+      {
+        "name": "React",
+        "icon": "react",
+        "layer": 1,
+        "description": "Modern frontend for all apps. React 19, hooks, context, TanStack Query."
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "tailwind",
+        "layer": 1,
+        "description": "Utility-first styling. Responsive design, dark UI systems, custom themes."
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "postgres",
+        "layer": 1,
+        "description": "Primary database. Complex modeling, optimized queries, migrations."
+      },
+      {
+        "name": "Redis",
+        "icon": "redis",
+        "layer": 1,
+        "description": "Caching, queues (Celery broker), sessions, pub/sub, real-time data."
+      },
+      {
+        "name": "PyTorch",
+        "icon": "pytorch",
+        "layer": 2,
+        "description": "Deep learning. LLM fine-tuning (LoRA/QLoRA), computer vision (YOLO), NLP models."
+      },
+      {
+        "name": "TensorFlow",
+        "icon": "tensorflow",
+        "layer": 2,
+        "description": "ML frameworks. Neural nets, classification models, production ML pipelines."
+      },
+      {
+        "name": "LLMs & RAG",
+        "icon": "brain",
+        "layer": 2,
+        "description": "LLM integration (GPT, Llama, Gemini, Groq). RAG systems with BM25, AI pipelines."
+      },
+      {
+        "name": "Ollama",
+        "icon": "ollama",
+        "layer": 2,
+        "description": "Local LLM serving. Self-hosted models, multi-model fallback, offline AI."
+      },
+      {
+        "name": "Hugging Face",
+        "icon": "huggingface",
+        "layer": 2,
+        "description": "Model hub. Transformers, fine-tuning, model versioning and deployment."
+      },
+      {
+        "name": "Docker",
+        "icon": "docker",
+        "layer": 3,
+        "description": "Deployment and isolation. Multi-container, Docker Compose, optimized images."
+      },
+      {
+        "name": "Git",
+        "icon": "git",
+        "layer": 3,
+        "description": "Version control. Branching strategies, code review flows, CI/CD integration."
+      },
+      {
+        "name": "Linux",
+        "icon": "linux",
+        "layer": 3,
+        "description": "Server environment. Shell scripting, Nginx, systemd, server hardening."
+      }
+    ],
+    "layerInput": "Input",
+    "layerOutput": "Output",
+    "layerHidden": "Hidden",
+    "footerHint_one": "Hover a node to explore the synapse — {{count}} technology across {{layers}} interconnected layers",
+    "footerHint_other": "Hover a node to explore the synapse — {{count}} technologies across {{layers}} interconnected layers"
   },
   "expertise": {
     "sectionLabel": "Expertise",
@@ -164,6 +441,7 @@
           "AI Product Design",
           "Tech Leadership",
           "Agile / Scrum",
+          "CI/CD",
           "DevOps",
           "Scalable Systems",
           "Tech Strategy"
@@ -172,22 +450,22 @@
     ],
     "areasTitle": "Areas of Depth",
     "areasSubtitle": "Beyond individual skills — where my expertise lives.",
-    "areas": [
+    "depths": [
       {
         "area": "Artificial Intelligence",
-        "description": "Production AI systems — NLP, computer vision, LLMs, RAG. Built for African contexts."
+        "description": "Building production AI systems — from NLP and computer vision to LLM applications and RAG pipelines. Focused on creating AI that works for African contexts."
       },
       {
         "area": "Fullstack Development",
-        "description": "End-to-end products from DB design to modern interfaces. Scalable, maintainable systems."
+        "description": "End-to-end product development — from database design and API architecture to modern frontend interfaces. Building scalable, maintainable systems."
       },
       {
         "area": "Product Building",
-        "description": "Concept to launch. Combining technical depth with product strategy."
+        "description": "Taking products from concept to launch. Combining technical skills with product strategy to build solutions that solve real problems."
       },
       {
         "area": "Tech Leadership",
-        "description": "Architecting systems, defining roadmaps, driving execution. Leading technical vision."
+        "description": "Leading technical vision, architecting systems, and driving execution. Experienced in defining roadmaps and making strategic technical decisions."
       }
     ]
   },
@@ -206,16 +484,12 @@
       "problem": "Problem",
       "solution": "Solution",
       "impact": "Impact",
-      "myRole": "My Role",
-      "vision": "Vision",
       "source": "Source",
-      "visit": "Visit"
+      "visit": "Visit",
+      "close": "Close"
     },
-    "moreTitle": "More Projects",
-    "moreSubtitle": "Experimental and open-source work.",
     "list": [
       {
-        "id": "afridatahub",
         "title": "AfriDataHub",
         "tagline": "Open Data Intelligence for Africa",
         "description": "An intelligent open data platform centralizing economic, climate, health, and agricultural data for 54 African countries from official international sources including World Bank, FAO, WHO, and UNESCO.",
@@ -241,7 +515,6 @@
         ]
       },
       {
-        "id": "maths",
         "title": "GeoLab Interactive",
         "tagline": "Geometry Lab — 2D, 3D & AI",
         "description": "An interactive geometry laboratory in the browser: a vector 2D canvas, manipulable 3D solids, the Euclide AI tutor, and academic exports.",
@@ -267,7 +540,6 @@
         ]
       },
       {
-        "id": "opportunityos",
         "title": "Digit Opportunity",
         "tagline": "Find grants. Win them.",
         "description": "An opportunity autopilot for African startups, SMEs, and professionals: it discovers grants, accelerators, competitions, and tenders, then drafts grounded applications — submitting only with human approval.",
@@ -293,7 +565,6 @@
         ]
       },
       {
-        "id": "sikali",
         "title": "Sikali",
         "tagline": "Social commerce & local affiliation",
         "description": "A Beninese social commerce and local affiliation platform that turns neighborhood recommendations into measurable sales — merchants set an 8–12% commission, paid within 7 days after delivery.",
@@ -319,7 +590,6 @@
         ]
       },
       {
-        "id": "greenmetrics",
         "title": "GreenMetric",
         "tagline": "Farm management & AI insights",
         "description": "A farm management SaaS that centralizes crops, harvests, and expenses in one dashboard and uses AI to turn field data into concrete decisions.",
@@ -345,7 +615,6 @@
         ]
       },
       {
-        "id": "edulab",
         "title": "EduLab Africa",
         "tagline": "From theory to practice",
         "description": "An educational community that connects academic knowledge to real-world skills through virtual labs, practical tools, mentors, a forum, and real opportunities.",
@@ -371,7 +640,6 @@
         ]
       },
       {
-        "id": "edushare",
         "title": "EduShare",
         "tagline": "Open-Source Education Platform with RAG AI",
         "description": "A free educational PDF platform to search, preview, download, and share course materials — with an AI assistant that answers questions and cites the pages it used.",
@@ -397,7 +665,6 @@
         ]
       },
       {
-        "id": "chimie",
         "title": "LaboVirtuel",
         "tagline": "Virtual chemistry lab & AI",
         "description": "An interactive virtual chemistry laboratory: manipulate 119 substances, simulate realistic reactions, and understand each phenomenon with an AI teaching assistant.",
@@ -423,7 +690,6 @@
         ]
       },
       {
-        "id": "saasui",
         "title": "SaaS-UI",
         "tagline": "Design systems ready for AI agents",
         "description": "A local-first visual design system editor that turns a brand direction into exact CSS, Tailwind, TypeScript, JSON, and Markdown — plus the precise prompt an AI agent needs to build the site.",
@@ -476,7 +742,9 @@
       }
     ],
     "details": "Details",
-    "close": "Close"
+    "screenshotAlt": "Screenshot {{index}} of {{title}}",
+    "visitProject": "Visit {{title}}",
+    "moreTech": "+{{count}}"
   },
   "experience": {
     "sectionLabel": "Experience",
@@ -555,7 +823,8 @@
         "tags": [
           "Web Development",
           "Client Delivery",
-          "Fullstack"
+          "Fullstack",
+          "API Integration"
         ],
         "impact": "Shipped production systems for real businesses."
       },
@@ -698,6 +967,29 @@
       }
     ]
   },
+  "hobbies": {
+    "sectionLabel": "Hobbies",
+    "title": "Beyond Code",
+    "subtitle": "What inspires and recharges me outside of development.",
+    "list": [
+      {
+        "name": "Music",
+        "icon": "music"
+      },
+      {
+        "name": "Cinema",
+        "icon": "film"
+      },
+      {
+        "name": "Sports",
+        "icon": "sport"
+      },
+      {
+        "name": "Travel",
+        "icon": "travel"
+      }
+    ]
+  },
   "vision": {
     "sectionLabel": "Manifesto",
     "title": "The Future I'm Building",
@@ -730,17 +1022,6 @@
     "subtitle": "Have a project, idea, or shared vision? I'd love to hear from you.",
     "heading": "Send me a message",
     "description": "Open to new projects, collaborations, or opportunities to be part of your vision. Currently available for consulting and partnerships.",
-    "info": [
-      {
-        "label": "Email",
-        "value": "marinoatohoun@gmail.com"
-      },
-      {
-        "label": "Location",
-        "value": "Cotonou, Benin"
-      }
-    ],
-    "socialHeading": "Social / Professional",
     "socialLinks": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
@@ -755,8 +1036,30 @@
       "emailPlaceholder": "john@example.com",
       "messageLabel": "Message",
       "messagePlaceholder": "Tell me about your project or idea...",
-      "submitButton": "Send Message",
-      "directEmail": "Or email directly:"
+      "submitButton": "Send Message"
+    },
+    "terminal": {
+      "filename": "contact.sh",
+      "connect": "connect --target marinoatohoun",
+      "scanning": "Scanning availability...",
+      "statusLabel": "Status: ",
+      "active": "ACTIVE",
+      "modeLabel": " | Mode: ",
+      "openToWork": "OPEN_TO_WORK",
+      "send": "send --message \"hello\"",
+      "channel": "Message channel established.",
+      "getInfo": "get --info contact",
+      "email": "Email: marinoatohoun@gmail.com",
+      "location": "Location: Cotonou, Benin",
+      "response": "Response time: ~2-4 hours",
+      "protocol": "connect --protocol collaborator",
+      "ready": "Ready to build something amazing together..."
+    },
+    "mailto": {
+      "subject": "Message from {{name}} via your portfolio",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
     }
   },
   "footer": {
@@ -777,255 +1080,31 @@
     "headerSubtitle": "Ask me anything about him",
     "inputPlaceholder": "Ask about Marino...",
     "buttonAriaLabel": "Chat with Marino's AI",
-    "errorMessage": "⚠️ {{error}}. Make sure the server is running (npm run dev:server)."
-  },
-  "tools": {
-    "sectionLabel": "Tools",
-    "title": "My Toolbox",
-    "subtitle": "The tools I use daily to build and deploy AI solutions.",
-    "list": [
-      {
-        "name": "VS Code",
-        "icon": "vscode",
-        "description": "Primary editor for Python, TypeScript, JavaScript. Fully configured for AI development."
-      },
-      {
-        "name": "Docker",
-        "icon": "docker",
-        "description": "Containerization for all my apps. Orchestrating 50+ containers in production on VPS."
-      },
-      {
-        "name": "Git & GitHub",
-        "icon": "git",
-        "description": "Version control and collaboration. CI/CD automated for all my SaaS projects."
-      },
-      {
-        "name": "Linux",
-        "icon": "linux",
-        "description": "Dev and production environment. VPS server administration on Ubuntu."
-      },
-      {
-        "name": "Jupyter Notebook",
-        "icon": "notebook",
-        "description": "Data science exploration and prototyping. Interactive notebooks for analysis and modeling."
-      },
-      {
-        "name": "Ollama",
-        "icon": "llama",
-        "description": "Local LLM inference. Open-source models for RAG, fine-tuning, and chatbots."
-      },
-      {
-        "name": "Hugging Face",
-        "icon": "huggingface",
-        "description": "Pretrained models, datasets, and NLP pipelines. Hub for all my models."
-      },
-      {
-        "name": "LangChain",
-        "icon": "workflow",
-        "description": "LLM orchestration framework. Chains, agents, tools for complex AI applications."
-      },
-      {
-        "name": "Streamlit",
-        "icon": "presentation",
-        "description": "Rapid prototyping of data science apps. Interactive Python dashboards."
-      },
-      {
-        "name": "Pandas & NumPy",
-        "icon": "table",
-        "description": "Data manipulation and analysis. DataFrames, numerical computing, ETL."
-      },
-      {
-        "name": "Scikit-learn",
-        "icon": "gauge",
-        "description": "Classic machine learning. Classification, regression, clustering, feature engineering."
-      },
-      {
-        "name": "Matplotlib & Seaborn",
-        "icon": "chart",
-        "description": "Data visualization. Statistical charts, heatmaps, dashboards."
-      },
-      {
-        "name": "TensorFlow/Keras",
-        "icon": "tf",
-        "description": "Deep learning. Neural networks, CNN, RNN, sequence models."
-      },
-      {
-        "name": "CUDA",
-        "icon": "cpu",
-        "description": "GPU computing for model training. ML performance optimization."
-      },
-      {
-        "name": "MLflow",
-        "icon": "tracking",
-        "description": "MLOps. Experiment tracking, model management, production deployment."
-      },
-      {
-        "name": "Airflow",
-        "icon": "pipeline",
-        "description": "Data pipeline orchestration. Automated and scheduled ETL workflows."
-      },
-      {
-        "name": "Groq",
-        "icon": "zap",
-        "description": "Ultra-fast LLM inference. APIs for real-time apps, chatbots, and RAG."
-      },
-      {
-        "name": "Gemini",
-        "icon": "sparkles",
-        "description": "Google Generative AI. Data analysis, vision, NLP, API integration."
-      },
-      {
-        "name": "OpenAI API",
-        "icon": "openai",
-        "description": "GPT-4, embeddings, fine-tuning. Integrated into my SaaS products."
-      },
-      {
-        "name": "Postman",
-        "icon": "globe",
-        "description": "REST API testing and documentation. Test collections for all Django APIs."
-      },
-      {
-        "name": "Nginx",
-        "icon": "server",
-        "description": "Reverse proxy, load balancing, and HTTP server for production apps."
-      }
-    ]
-  },
-  "skillsDetail": {
-    "sectionLabel": "Technologies",
-    "title": "Tech Stack",
-    "subtitle": "Technologies I use to build complete products, from backend to AI.",
-    "list": [
-      {
-        "name": "Python",
-        "icon": "python",
-        "layer": 0,
-        "description": "Primary language. Data science, ML, Django/FastAPI backend, automation scripting."
-      },
-      {
-        "name": "JavaScript",
-        "icon": "javascript",
-        "layer": 0,
-        "description": "Web fundamentals. ES6+, async patterns, DOM, tooling, Node.js scripts."
-      },
-      {
-        "name": "TypeScript",
-        "icon": "typescript",
-        "layer": 0,
-        "description": "Typed JavaScript for scalable apps. Strict typing, generics, DX tooling."
-      },
-      {
-        "name": "Django",
-        "icon": "django",
-        "layer": 1,
-        "description": "Backend framework for 6+ SaaS platforms. DRF, Celery, Channels, advanced ORM."
-      },
-      {
-        "name": "FastAPI",
-        "icon": "fastapi",
-        "layer": 1,
-        "description": "High-performance APIs. Async, Pydantic validation, automatic documentation."
-      },
-      {
-        "name": "React",
-        "icon": "react",
-        "layer": 1,
-        "description": "Modern frontend for all apps. React 19, hooks, context, TanStack Query."
-      },
-      {
-        "name": "Tailwind CSS",
-        "icon": "tailwind",
-        "layer": 1,
-        "description": "Utility-first styling. Responsive design, dark UI systems, custom themes."
-      },
-      {
-        "name": "PostgreSQL",
-        "icon": "postgres",
-        "layer": 1,
-        "description": "Primary database. Complex modeling, optimized queries, migrations."
-      },
-      {
-        "name": "Redis",
-        "icon": "redis",
-        "layer": 1,
-        "description": "Caching, queues (Celery broker), sessions, pub/sub, real-time data."
-      },
-      {
-        "name": "PyTorch",
-        "icon": "pytorch",
-        "layer": 2,
-        "description": "Deep learning. LLM fine-tuning (LoRA/QLoRA), computer vision (YOLO), NLP models."
-      },
-      {
-        "name": "TensorFlow",
-        "icon": "tensorflow",
-        "layer": 2,
-        "description": "ML frameworks. Neural nets, classification models, production ML pipelines."
-      },
-      {
-        "name": "LLMs & RAG",
-        "icon": "brain",
-        "layer": 2,
-        "description": "LLM integration (GPT, Llama, Gemini, Groq). RAG systems with BM25, AI pipelines."
-      },
-      {
-        "name": "Ollama",
-        "icon": "ollama",
-        "layer": 2,
-        "description": "Local LLM serving. Self-hosted models, multi-model fallback, offline AI."
-      },
-      {
-        "name": "Hugging Face",
-        "icon": "huggingface",
-        "layer": 2,
-        "description": "Model hub. Transformers, fine-tuning, model versioning and deployment."
-      },
-      {
-        "name": "Docker",
-        "icon": "docker",
-        "layer": 3,
-        "description": "Deployment and isolation. Multi-container, Docker Compose, optimized images."
-      },
-      {
-        "name": "Git",
-        "icon": "git",
-        "layer": 3,
-        "description": "Version control. Branching strategies, code review flows, CI/CD integration."
-      },
-      {
-        "name": "Linux",
-        "icon": "linux",
-        "layer": 3,
-        "description": "Server environment. Shell scripting, Nginx, systemd, server hardening."
-      }
-    ]
-  },
-  "hobbies": {
-    "sectionLabel": "Hobbies",
-    "title": "Beyond Code",
-    "subtitle": "What inspires and recharges me outside of development.",
-    "list": [
-      {
-        "name": "Music",
-        "icon": "music"
-      },
-      {
-        "name": "Cinema",
-        "icon": "film"
-      },
-      {
-        "name": "Sports",
-        "icon": "sport"
-      },
-      {
-        "name": "Travel",
-        "icon": "travel"
-      }
-    ]
+    "errorMessage": "⚠️ {{error}}. Make sure the server is running (npm run dev:server).",
+    "answerIn": "Always answer in the language of the conversation, in English.",
+    "emptyReply": "The server returned an empty response.",
+    "unknownError": "Unknown error",
+    "contextTitle": "Site Data — {{name}}'s Portfolio",
+    "techProjectsLabel": "Technical Projects"
   },
   "languages": {
     "en": "English",
     "fr": "French",
     "es": "Spanish"
+  },
+  "common": {
+    "close": "Close",
+    "available": "Available",
+    "location": "Cotonou, Benin",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "sendEmail": "Send an email",
+    "responseTime": "~2-4h response time",
+    "orDirectly": "or directly",
+    "scrollToAbout": "Scroll to the About section"
+  },
+  "meta": {
+    "title": "Mahouli Marino ATOHOUN — AI Engineer & Product Builder",
+    "description": "Mahouli Marino ATOHOUN — AI Engineer & Product Builder. Building sovereign AI infrastructure for Africa with 10+ production platforms across fintech, agritech, edtech, and legal tech."
   }
 }

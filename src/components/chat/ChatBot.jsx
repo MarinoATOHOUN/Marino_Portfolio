@@ -2,11 +2,11 @@ import { useState, useRef, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send, Bot, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { projects, techProjects } from '@/data/projects'
-import { experiences } from '@/data/experience'
-import { skillCategories, expertise } from '@/data/skills'
+import apiClient from '@/lib/apiClient'
+import { useLocalizedData } from '@/hooks/useLocalizedData'
 
-function buildSiteContext(t) {
+function buildSiteContext(t, data) {
+  const { projects, techProjects, experiences, skillCategories, expertise } = data
   const certs = t('certifications.list', { returnObjects: true })
   const certsText = Array.isArray(certs)
     ? certs.map((c) => `- ${c.title} (${c.issuer}, ${c.date})`).join('\n')
@@ -36,31 +36,37 @@ function buildSiteContext(t) {
     .join('\n')
 
   return `
-## Site Data — Portfolio de Marino
+## ${t('chat.contextTitle', { name: `${t('hero.name')} ${t('hero.lastName')}` })}
 
-### Projets
+### ${t('nav.projects')}
 ${projText}
 
-### Projets techniques
+### ${t('chat.techProjectsLabel')}
 ${techProjText}
 
-### Expérience
+### ${t('nav.experience')}
 ${expText}
 
-### Compétences
+### ${t('nav.skills')}
 ${skillsText}
 
-### Domaines d'expertise
+### ${t('nav.expertise')}
 ${expertiseText}
 
-### Certifications
+### ${t('nav.certifications')}
 ${certsText}
 `
 }
 
 export default function ChatBot() {
-  const { t } = useTranslation()
-  const siteContext = useMemo(() => buildSiteContext(t), [t])
+  const { t, i18n } = useTranslation()
+  const localized = useLocalizedData()
+  const siteContext = useMemo(
+    () => buildSiteContext(t, localized),
+    // Rebuild whenever the language or its translations change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, i18n.language]
+  )
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState([
     { role: 'assistant', content: t('chat.initialMessage') },
@@ -68,6 +74,14 @@ export default function ChatBot() {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const messagesEndRef = useRef(null)
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].role === 'assistant'
+        ? [{ role: 'assistant', content: t('chat.initialMessage') }]
+        : prev
+    )
+  }, [t])
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -83,25 +97,25 @@ export default function ChatBot() {
     setLoading(true)
 
     try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: updatedMessages.map(({ role, content }) => ({ role, content })),
-          siteData: siteContext,
-        }),
+      const res = await apiClient.post('/chat', {
+        messages: updatedMessages.map(({ role, content }) => ({ role, content })),
+        siteData: `${siteContext}\n\n${t('chat.answerIn')}`,
       })
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data.error || data.detail || `Server error (${res.status})`)
+      const reply = res.data?.reply
+      if (!reply) {
+        throw new Error(t('chat.emptyReply'))
       }
-      const data = await res.json()
-      setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }])
+      setMessages((prev) => [...prev, { role: 'assistant', content: reply }])
     } catch (err) {
+      const detail =
+        err.response?.data?.error ||
+        err.response?.data?.detail ||
+        err.message ||
+        t('chat.unknownError')
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: t('chat.errorMessage', { error: err.message }) },
+        { role: 'assistant', content: t('chat.errorMessage', { error: detail }) },
       ])
     } finally {
       setLoading(false)

@@ -1,39 +1,63 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import LanguageDetector from 'i18next-browser-languagedetector'
 
 import en from './locales/en.json'
 import fr from './locales/fr.json'
 import es from './locales/es.json'
 
 const STORAGE_KEY = 'portfolio_lng'
+const SUPPORTED_LANGUAGES = ['fr', 'en', 'es']
 
-const SUPPORTED = ['fr', 'en', 'es']
+function syncHtmlLang(lng) {
+  if (typeof document === 'undefined') return
+  const language = SUPPORTED_LANGUAGES.includes(lng) ? lng : 'fr'
+  document.documentElement.lang = language
+  document.title = i18n.t('meta.title')
 
-function detectLanguage() {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored && SUPPORTED.includes(stored)) return stored
-
-  const browser = (navigator.language || navigator.languages?.[0] || '').slice(0, 2)
-  if (SUPPORTED.includes(browser)) return browser
-
-  return 'fr'
+  const metaContent = (selector, value) => {
+    const element = document.querySelector(selector)
+    if (element && value) element.setAttribute('content', value)
+  }
+  const description = i18n.t('meta.description')
+  metaContent('meta[name="description"]', description)
+  metaContent('meta[property="og:title"]', i18n.t('meta.title'))
+  metaContent('meta[property="og:description"]', description)
+  metaContent('meta[name="twitter:title"]', i18n.t('meta.title'))
+  metaContent('meta[name="twitter:description"]', description)
 }
 
-i18n.use(initReactI18next).init({
-  resources: {
-    en: { translation: en },
-    fr: { translation: fr },
-    es: { translation: es },
-  },
-  lng: detectLanguage(),
-  fallbackLng: 'fr',
-  interpolation: {
-    escapeValue: false,
-  },
-})
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: {
+      fr: { translation: fr },
+      en: { translation: en },
+      es: { translation: es },
+    },
+    supportedLngs: SUPPORTED_LANGUAGES,
+    nonExplicitSupportedLngs: true,
+    load: 'languageOnly',
+    fallbackLng: 'fr',
+    detection: {
+      // ?lang= permet de partager un lien déjà localisé (hreflang du site).
+      order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
+      lookupQuerystring: 'lang',
+      lookupLocalStorage: STORAGE_KEY,
+      caches: ['localStorage'],
+    },
+    interpolation: {
+      escapeValue: false,
+    },
+  })
 
 i18n.on('languageChanged', (lng) => {
-  localStorage.setItem(STORAGE_KEY, lng)
+  const language = SUPPORTED_LANGUAGES.includes(lng) ? lng : 'fr'
+  localStorage.setItem(STORAGE_KEY, language)
+  syncHtmlLang(language)
 })
+
+syncHtmlLang(i18n.language)
 
 export default i18n

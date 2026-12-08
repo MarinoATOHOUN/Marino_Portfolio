@@ -13,7 +13,7 @@ const iconMap = {
   tracking: Timer, pipeline: Waypoints, zap: Zap, sparkles: Sparkles, openai: OpenAiIcon,
 }
 
-function ToolCard({ tool, index }) {
+function ToolCard({ tool }) {
   const Icon = iconMap[tool.icon] || Code2
   return (
     <div className="group relative flex-shrink-0 w-[220px] sm:w-[250px] p-4 sm:p-5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-purple-500/30 transition-all duration-300 cursor-default">
@@ -45,7 +45,7 @@ function ScrollingRow({ tools, speed = 30, reverse = false }) {
         }}
       >
         {doubled.map((tool, i) => (
-          <ToolCard key={`${tool.name}-${i}`} tool={tool} index={i} />
+          <ToolCard key={`${tool.name}-${i}`} tool={tool} />
         ))}
       </motion.div>
     </div>
@@ -111,7 +111,7 @@ export default function Tools() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-center text-xs text-gray-600"
         >
-          {tools.length} outils &mdash; survolez pour mettre en pause
+          {t('tools.footerHint', { count: tools.length })}
         </motion.p>
       </div>
     </section>

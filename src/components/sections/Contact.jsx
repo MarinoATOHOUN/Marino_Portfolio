@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { Mail, Github, Linkedin, MapPin, Send, MessageCircle, Phone, Sparkles, Terminal, ChevronRight, Heart, ArrowUpRight, Copy, Check, Globe } from 'lucide-react'
@@ -12,34 +12,36 @@ const socials = [
 ]
 
 function StatusPulse() {
+  const { t } = useTranslation()
   return (
     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/8 border border-emerald-500/15">
       <span className="relative flex h-2 w-2">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
       </span>
-      <span className="text-[11px] font-medium text-emerald-400/80">Disponible</span>
+      <span className="text-[11px] font-medium text-emerald-400/80">{t('common.available')}</span>
     </div>
   )
 }
 
 function TerminalLines() {
+  const { t } = useTranslation()
   const [lines, setLines] = useState([])
   const [phase, setPhase] = useState(0)
 
-  const script = [
-    { type: 'prompt', content: 'connect --target marinoatohoun' },
-    { type: 'output', content: 'Scanning availability...', delay: 500 },
-    { type: 'output', content: 'Status: ACTIVE | Mode: OPEN_TO_WORK', delay: 800 },
-    { type: 'prompt', content: 'send --message "hello"' },
-    { type: 'output', content: 'Message channel established.', delay: 600 },
-    { type: 'prompt', content: 'get --info contact' },
-    { type: 'output', content: 'Email: marinoatohoun@gmail.com', delay: 400 },
-    { type: 'output', content: 'Location: Cotonou, Benin', delay: 400 },
-    { type: 'output', content: 'Response time: ~2-4 hours', delay: 500 },
-    { type: 'prompt', content: 'connect --protocol collaborator' },
-    { type: 'typing', content: 'Ready to build something amazing together...', delay: 1200 },
-  ]
+  const script = useMemo(() => [
+    { type: 'prompt', content: t('contact.terminal.connect') },
+    { type: 'output', content: t('contact.terminal.scanning'), delay: 500 },
+    { type: 'status', delay: 800 },
+    { type: 'prompt', content: t('contact.terminal.send') },
+    { type: 'output', content: t('contact.terminal.channel'), delay: 600 },
+    { type: 'prompt', content: t('contact.terminal.getInfo') },
+    { type: 'output', content: t('contact.terminal.email'), delay: 400 },
+    { type: 'output', content: t('contact.terminal.location'), delay: 400 },
+    { type: 'output', content: t('contact.terminal.response'), delay: 500 },
+    { type: 'prompt', content: t('contact.terminal.protocol') },
+    { type: 'typing', content: t('contact.terminal.ready'), delay: 1200 },
+  ], [t])
 
   useEffect(() => {
     if (phase >= script.length) return
@@ -56,7 +58,7 @@ function TerminalLines() {
         <span className="w-2 h-2 rounded-full bg-red-500/50" />
         <span className="w-2 h-2 rounded-full bg-yellow-500/50" />
         <span className="w-2 h-2 rounded-full bg-green-500/50" />
-        <span className="text-gray-600 ml-2 text-[10px]">contact.sh</span>
+        <span className="text-gray-600 ml-2 text-[10px]">{t('contact.terminal.filename')}</span>
       </div>
       <div className="space-y-1 min-h-[220px]">
         {lines.map((lineIdx, i) => {
@@ -99,12 +101,12 @@ function TerminalLines() {
               animate={{ opacity: 1, x: 0 }}
               className="text-gray-500 pl-4"
             >
-              {line.content.includes('ACTIVE') ? (
+              {line.type === 'status' ? (
                 <span>
-                  <span className="text-gray-500">Status: </span>
-                  <span className="text-emerald-400 font-semibold">ACTIVE</span>
-                  <span className="text-gray-500"> | Mode: </span>
-                  <span className="text-blue-400">OPEN_TO_WORK</span>
+                  <span className="text-gray-500">{t('contact.terminal.statusLabel')}</span>
+                  <span className="text-emerald-400 font-semibold">{t('contact.terminal.active')}</span>
+                  <span className="text-gray-500">{t('contact.terminal.modeLabel')}</span>
+                  <span className="text-blue-400">{t('contact.terminal.openToWork')}</span>
                 </span>
               ) : (
                 line.content
@@ -152,8 +154,8 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Message de ${name} depuis votre portfolio`)
-    const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)
+    const subject = encodeURIComponent(t('contact.mailto.subject', { name }))
+    const body = encodeURIComponent(`${t('contact.mailto.name')}: ${name}\n${t('contact.mailto.email')}: ${email}\n\n${t('contact.mailto.message')}:\n${message}`)
     const link = document.createElement('a')
     link.href = `mailto:marinoatohoun@gmail.com?subject=${subject}&body=${body}`
     link.click()
@@ -218,16 +220,16 @@ export default function Contact() {
                     className="group relative flex items-center gap-2 px-3 py-2 rounded-lg text-[11px] font-medium text-gray-500 hover:text-emerald-400 border border-white/[0.06] hover:border-emerald-500/30 transition-all duration-200"
                   >
                     {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                    {copied ? 'Copié !' : 'Copier l\'email'}
+                    {copied ? t('common.copied') : t('common.copyEmail')}
                   </button>
                   <a
                     href="mailto:marinoatohoun@gmail.com"
                     className="flex items-center gap-2 px-3 py-2 rounded-lg text-[11px] font-medium text-gray-500 hover:text-blue-400 border border-white/[0.06] hover:border-blue-500/30 transition-all duration-200"
                   >
                     <Mail size={12} />
-                    Envoyer un email
+                    {t('common.sendEmail')}
                   </a>
-                  <span className="text-[10px] text-gray-700 ml-auto hidden sm:block">~2-4h de réponse</span>
+                  <span className="text-[10px] text-gray-700 ml-auto hidden sm:block">{t('common.responseTime')}</span>
                 </div>
               </div>
             </div>
@@ -317,7 +319,7 @@ export default function Contact() {
                   <div className="w-full border-t border-white/[0.04]" />
                 </div>
                 <div className="relative flex justify-center">
-                  <span className="px-3 text-[10px] text-gray-700 bg-[#0a0a14]">ou directement</span>
+                  <span className="px-3 text-[10px] text-gray-700 bg-[#0a0a14]">{t('common.orDirectly')}</span>
                 </div>
               </div>
 

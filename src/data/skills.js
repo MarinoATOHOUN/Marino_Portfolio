@@ -26,6 +26,7 @@ export const skillCategories = [
       'REST API Design',
       'Docker',
       'Cloud Infrastructure',
+      'CI/CD',
     ],
   },
   {
@@ -40,6 +41,8 @@ export const skillCategories = [
       'Agile / Scrum',
       'CI/CD',
       'DevOps',
+      'Scalable Systems',
+      'Tech Strategy',
     ],
   },
 ]

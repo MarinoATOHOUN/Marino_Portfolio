@@ -11,7 +11,7 @@
     "hobbies": "Pasatiempos",
     "vision": "Visión",
     "contact": "Contacto",
-    "menuAriaLabel": "Menu",
+    "menuAriaLabel": "Menú",
     "logo": "MA.",
     "switchLanguage": "Cambiar idioma"
   },
@@ -30,11 +30,11 @@
     "tagline": "Construyendo Infraestructura Africana de IA y Productos Digitales Inteligentes",
     "subtitle": "Científico de Datos · Ingeniero de IA · Desarrollador Fullstack · Fundador @ BlackBenAI",
     "exploreWork": "Explorar mi Trabajo",
-    "collaborate": "Let's Collaborate",
-    "resume": "CV / Resume",
+    "collaborate": "Colaboremos",
+    "resume": "CV / Currículum",
     "stats": [
       {
-        "value": "3+",
+        "value": "4+",
         "label": "Years Building"
       },
       {
@@ -47,11 +47,6 @@
       }
     ],
     "location": "Cotonú, Benín",
-    "terminalTitle": "system.sh",
-    "terminalWhoami": "whoami",
-    "terminalUsername": "marino_atohoun",
-    "terminalStatus": "status",
-    "terminalResponse": "building_african_ai",
     "socialLinks": {
       "email": "Email",
       "github": "GitHub",
@@ -59,12 +54,44 @@
       "whatsapp": "WhatsApp",
       "phone": "Teléfono",
       "website": "Portafolio"
+    },
+    "terminal": {
+      "filename": "african-gpt-175b — distributed_training.sh",
+      "filenameShort": "training.sh",
+      "live": "LIVE",
+      "commandTrain": "python train.py --model african-gpt-175b --epochs 8 --batch-size 512 --lr 1.2e-4",
+      "loadingDataset": "Cargando conjunto de datos: african_multilingual_corpus_v4...",
+      "datasetLoaded": "Conjunto de datos cargado: 8,7 mil millones de muestras | 142 idiomas | 4,2 billones de tokens",
+      "modelArchitecture": "Arquitectura del modelo",
+      "parameters": "Parámetros: 175.284.301.056",
+      "layers": "Capas: 96 | Dimensión oculta: 12.288 | Cabezas: 96",
+      "vocab": "Tamaño del vocabulario: 256.000 | Contexto: 8192 tokens",
+      "precision": "Precisión: bfloat16 | Gradient checkpointing: ACTIVADO",
+      "trainingSetup": "Configuración del entrenamiento",
+      "optimizer": "Optimizador: AdamW (β₁=0,9, β₂=0,95, ε=1e-8)",
+      "scheduler": "Planificador: decaimiento coseno con warmup (2000 pasos)",
+      "weightDecay": "Decaimiento de pesos: 0,1 | Recorte de gradiente: 1,0",
+      "distributed": "Distribuido: 512× H100 80 GB | Paralelismo: TP+PP+DP",
+      "initializing": "Inicializando el entrenamiento distribuido en 512 GPU...",
+      "hardwareReady": "Hardware listo — comenzando el bucle de entrenamiento",
+      "epoch": "Época",
+      "loss": "pérdida",
+      "acc": "precisión",
+      "valLoss": "pérdida_val",
+      "valAcc": "precisión_val",
+      "ppl": "ppl",
+      "trainingComplete": "Entrenamiento completado",
+      "finalLoss": "Pérdida final",
+      "finalAccuracy": "Precisión final",
+      "bestValLoss": "Mejor pérdida de validación",
+      "bestValAcc": "Mejor precisión de validación",
+      "ready": "system.ready — african-gpt-175b entrenado | pendiente de despliegue"
     }
   },
   "about": {
     "sectionLabel": "About",
-    "title": "La Historia Detrás de",
-    "subtitle": "From a small room in Benin to building African AI infrastructure — this is the journey of someone who refused to wait for the future.",
+    "title": "La Historia Detrás de la Construcción",
+    "subtitle": "Desde una pequeña habitación en Benín hasta la construcción de infraestructura de IA africana: este es el recorrido de alguien que se negó a esperar el futuro.",
     "paragraphs": [
       "Mi viaje no comenzó en una incubadora de Silicon Valley. Comenzó en una pequeña habitación con una conexión a internet y una curiosidad imparable.",
       "En <strong>IFRI</strong> en Benín, rápidamente me di cuenta de que la educación formal por sí sola no me permitiría construir el futuro que imaginaba. Así que fui más allá — aprendiendo Python por mi cuenta, sumergiéndome en la ciencia de datos, y lanzando aplicaciones en producción antes de que la mayoría de mis compañeros escribieran su primer bucle.",
@@ -120,12 +147,262 @@
         "event": "Ingeniero de IA @ Djeemm. Construyendo a escala. Visión en movimiento.",
         "detail": "Me uní a Djeemm como IA Engineer & AI Product Lead, construyendo el motor de IA de una plataforma internacional de reclutamiento — modelos NLP, recomendaciones en tiempo real e infraestructura ML. Mientras tanto, BlackBenAI ha crecido a 6+ plataformas SaaS en producción."
       }
+    ],
+    "introBadge": "01 · Introducción",
+    "aiBadge": "04 · Desarrollo aumentado",
+    "measuresLabel": "Métricas",
+    "domainsLabel": "Áreas",
+    "stats": [
+      {
+        "value": "4+",
+        "label": "Años de experiencia"
+      },
+      {
+        "value": "15+",
+        "label": "Proyectos entregados"
+      },
+      {
+        "value": "4",
+        "label": "Productos fundados"
+      },
+      {
+        "value": "100+",
+        "label": "Estudiantes formados"
+      }
+    ]
+  },
+  "tools": {
+    "sectionLabel": "Herramientas",
+    "title": "Mi caja de herramientas",
+    "subtitle": "Las herramientas que uso a diario para construir y desplegar soluciones de IA.",
+    "footerHint_one": "{{count}} herramienta — pasa el cursor para pausar",
+    "footerHint_other": "{{count}} herramientas — pasa el cursor para pausar",
+    "list": [
+      {
+        "name": "VS Code",
+        "icon": "vscode",
+        "description": "Editor principal para Python, TypeScript y JavaScript. Configuración completa para el desarrollo de IA."
+      },
+      {
+        "name": "Docker",
+        "icon": "docker",
+        "description": "Contenedorización para todas mis aplicaciones. Orquestación de más de 50 contenedores en producción sobre VPS."
+      },
+      {
+        "name": "Git & GitHub",
+        "icon": "git",
+        "description": "Control de versiones y colaboración. CI/CD automatizado para todos mis proyectos SaaS."
+      },
+      {
+        "name": "Linux",
+        "icon": "linux",
+        "description": "Entorno de desarrollo y producción. Administración de servidores VPS en Ubuntu."
+      },
+      {
+        "name": "Jupyter Notebook",
+        "icon": "notebook",
+        "description": "Exploración y prototipado en ciencia de datos. Cuadernos interactivos para el análisis y la modelización."
+      },
+      {
+        "name": "Ollama",
+        "icon": "llama",
+        "description": "Inferencia local de LLM. Modelos de código abierto para RAG, ajuste fino y chatbots."
+      },
+      {
+        "name": "Hugging Face",
+        "icon": "huggingface",
+        "description": "Modelos preentrenados, conjuntos de datos y pipelines de NLP. El hub de todos mis modelos."
+      },
+      {
+        "name": "LangChain",
+        "icon": "workflow",
+        "description": "Framework de orquestación de LLM. Cadenas, agentes y herramientas para aplicaciones de IA complejas."
+      },
+      {
+        "name": "Streamlit",
+        "icon": "presentation",
+        "description": "Prototipado rápido de aplicaciones de ciencia de datos. Paneles interactivos en Python."
+      },
+      {
+        "name": "Pandas & NumPy",
+        "icon": "table",
+        "description": "Manipulación y análisis de datos. DataFrames, cálculo numérico y ETL."
+      },
+      {
+        "name": "Scikit-learn",
+        "icon": "gauge",
+        "description": "Aprendizaje automático clásico. Clasificación, regresión, agrupamiento e ingeniería de características."
+      },
+      {
+        "name": "Matplotlib & Seaborn",
+        "icon": "chart",
+        "description": "Visualización de datos. Gráficos estadísticos, mapas de calor y paneles."
+      },
+      {
+        "name": "TensorFlow/Keras",
+        "icon": "tf",
+        "description": "Aprendizaje profundo. Redes neuronales, CNN, RNN y modelos secuenciales."
+      },
+      {
+        "name": "CUDA",
+        "icon": "cpu",
+        "description": "Cálculo en GPU para el entrenamiento de modelos. Optimización del rendimiento de ML."
+      },
+      {
+        "name": "MLflow",
+        "icon": "tracking",
+        "description": "MLOps. Seguimiento de experimentos, gestión de modelos y despliegue en producción."
+      },
+      {
+        "name": "Airflow",
+        "icon": "pipeline",
+        "description": "Orquestación de pipelines de datos. Flujos ETL automatizados y programados."
+      },
+      {
+        "name": "Groq",
+        "icon": "zap",
+        "description": "Inferencia de LLM ultrarrápida. APIs para aplicaciones en tiempo real, chatbots y RAG."
+      },
+      {
+        "name": "Gemini",
+        "icon": "sparkles",
+        "description": "IA generativa de Google. Análisis de datos, visión, NLP e integración de API."
+      },
+      {
+        "name": "OpenAI API",
+        "icon": "openai",
+        "description": "GPT-4, embeddings y ajuste fino. Integrados en mis productos SaaS."
+      },
+      {
+        "name": "Postman",
+        "icon": "globe",
+        "description": "Pruebas y documentación de API REST. Colecciones de pruebas para todas mis API de Django."
+      },
+      {
+        "name": "Nginx",
+        "icon": "server",
+        "description": "Proxy inverso, balanceo de carga y servidor HTTP para aplicaciones en producción."
+      }
+    ]
+  },
+  "skillsDetail": {
+    "sectionLabel": "Tecnologías",
+    "title": "Stack técnico",
+    "subtitle": "Tecnologías que uso para construir productos completos, desde el backend hasta la IA.",
+    "layerInput": "Entrada",
+    "layerOutput": "Salida",
+    "layerHidden": "Oculta",
+    "footerHint_one": "Pasa el cursor sobre un nodo para explorar la sinapsis: {{count}} tecnología en {{layers}} capas interconectadas",
+    "footerHint_other": "Pasa el cursor sobre un nodo para explorar la sinapsis: {{count}} tecnologías en {{layers}} capas interconectadas",
+    "list": [
+      {
+        "name": "Python",
+        "icon": "python",
+        "layer": 0,
+        "description": "Lenguaje principal. Ciencia de datos, ML, backend Django/FastAPI y scripts de automatización."
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript",
+        "layer": 0,
+        "description": "Fundamentos web. ES6+, patrones asíncronos, DOM, herramientas y scripts de Node.js."
+      },
+      {
+        "name": "TypeScript",
+        "icon": "typescript",
+        "layer": 0,
+        "description": "JavaScript tipado para aplicaciones escalables. Tipado estricto, genéricos y DX."
+      },
+      {
+        "name": "Django",
+        "icon": "django",
+        "layer": 1,
+        "description": "Framework backend para más de 6 plataformas SaaS. DRF, Celery, Channels y ORM avanzado."
+      },
+      {
+        "name": "FastAPI",
+        "icon": "fastapi",
+        "layer": 1,
+        "description": "APIs de alto rendimiento. Async, validación con Pydantic y documentación automática."
+      },
+      {
+        "name": "React",
+        "icon": "react",
+        "layer": 1,
+        "description": "Frontend moderno para todas las aplicaciones. React 19, hooks, context y TanStack Query."
+      },
+      {
+        "name": "Tailwind CSS",
+        "icon": "tailwind",
+        "layer": 1,
+        "description": "Estilizado utility-first. Diseño responsive, sistemas de UI oscura y temas personalizados."
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "postgres",
+        "layer": 1,
+        "description": "Base de datos principal. Modelado complejo, consultas optimizadas y migraciones."
+      },
+      {
+        "name": "Redis",
+        "icon": "redis",
+        "layer": 1,
+        "description": "Caché, colas (broker de Celery), sesiones, pub/sub y datos en tiempo real."
+      },
+      {
+        "name": "PyTorch",
+        "icon": "pytorch",
+        "layer": 2,
+        "description": "Aprendizaje profundo. Ajuste fino de LLM (LoRA/QLoRA), visión por computador (YOLO) y NLP."
+      },
+      {
+        "name": "TensorFlow",
+        "icon": "tensorflow",
+        "layer": 2,
+        "description": "Frameworks de ML. Redes neuronales, modelos de clasificación y pipelines de ML."
+      },
+      {
+        "name": "LLMs & RAG",
+        "icon": "brain",
+        "layer": 2,
+        "description": "Integración de LLM (GPT, Llama, Gemini, Groq). Sistemas RAG con BM25 y pipelines de IA."
+      },
+      {
+        "name": "Ollama",
+        "icon": "ollama",
+        "layer": 2,
+        "description": "Servicio local de LLM. Modelos autoalojados, fallback multimodelo e IA sin conexión."
+      },
+      {
+        "name": "Hugging Face",
+        "icon": "huggingface",
+        "layer": 2,
+        "description": "Hub de modelos. Transformers, ajuste fino, versionado y despliegue."
+      },
+      {
+        "name": "Docker",
+        "icon": "docker",
+        "layer": 3,
+        "description": "Despliegue y aislamiento. Multicontenedor, Docker Compose e imágenes optimizadas."
+      },
+      {
+        "name": "Git",
+        "icon": "git",
+        "layer": 3,
+        "description": "Control de versiones. Estrategias de ramas, revisión de código e integración CI/CD."
+      },
+      {
+        "name": "Linux",
+        "icon": "linux",
+        "layer": 3,
+        "description": "Entorno de servidor. Scripts de shell, Nginx, systemd y endurecimiento del servidor."
+      }
     ]
   },
   "expertise": {
     "sectionLabel": "Expertise",
     "title": "Lo que",
-    "subtitle": "A hybrid skill set spanning AI, engineering, and product — built through real projects.",
+    "subtitle": "Un conjunto de habilidades híbridas que abarca IA, ingeniería y producto, construidas a través de proyectos reales.",
     "skillCategories": [
       {
         "title": "AI & Data",
@@ -164,58 +441,55 @@
           "AI Product Design",
           "Tech Leadership",
           "Agile / Scrum",
+          "CI/CD",
           "DevOps",
           "Scalable Systems",
           "Tech Strategy"
         ]
       }
     ],
-    "areasTitle": "Areas of Depth",
-    "areasSubtitle": "Beyond individual skills — where my expertise lives.",
-    "areas": [
+    "areasTitle": "Áreas de profundidad",
+    "areasSubtitle": "Más allá de las habilidades individuales: donde reside mi experiencia.",
+    "depths": [
       {
         "area": "Inteligencia Artificial",
-        "description": "Production AI systems — NLP, computer vision, LLMs, RAG. Built for African contexts."
+        "description": "Construir sistemas de IA en producción — desde NLP y visión por computadora hasta aplicaciones LLM y pipelines RAG. Enfocado en crear IA que funcione en contextos africanos."
       },
       {
         "area": "Desarrollo Fullstack",
-        "description": "End-to-end products from DB design to modern interfaces. Scalable, maintainable systems."
+        "description": "Desarrollo de productos de extremo a extremo — desde el diseño de bases de datos y la arquitectura de API hasta interfaces frontend modernas. Construyendo sistemas escalables y mantenibles."
       },
       {
         "area": "Creación de Productos",
-        "description": "Concept to launch. Combining technical depth with product strategy."
+        "description": "Llevar productos del concepto al lanzamiento. Combinando habilidades técnicas con estrategia de producto para construir soluciones que resuelvan problemas reales."
       },
       {
         "area": "Liderazgo Técnico",
-        "description": "Architecting systems, defining roadmaps, driving execution. Leading technical vision."
+        "description": "Liderar la visión técnica, diseñar sistemas e impulsar la ejecución. Con experiencia en definir hojas de ruta y tomar decisiones técnicas estratégicas."
       }
     ]
   },
   "projects": {
-    "sectionLabel": "Projects",
+    "sectionLabel": "Proyectos",
     "title": "Lo que He",
-    "subtitle": "Products, systems, experiments — each one a problem I chose to solve.",
+    "subtitle": "Productos, sistemas y experimentos: cada uno un problema que elegí resolver.",
     "filters": {
       "all": "Todos",
-      "flagship": "Insignia",
+      "flagship": "Destacado",
       "product": "Producto",
       "tech": "Técnico"
     },
-    "featuredBadge": "Featured",
+    "featuredBadge": "Destacado",
     "expandedLabels": {
-      "problem": "Problem",
-      "solution": "Solution",
-      "impact": "Impact",
-      "myRole": "My Role",
-      "vision": "Vision",
-      "source": "Source",
-      "visit": "Visitar"
+      "problem": "Problema",
+      "solution": "Solución",
+      "impact": "Impacto",
+      "source": "Código",
+      "visit": "Visitar",
+      "close": "Cerrar"
     },
-    "moreTitle": "Más",
-    "moreSubtitle": "Experimental and open-source work.",
     "list": [
       {
-        "id": "afridatahub",
         "title": "AfriDataHub",
         "tagline": "Inteligencia de Datos Abiertos para África",
         "description": "Una plataforma inteligente de datos abiertos que centraliza datos económicos, climáticos, sanitarios y agrícolas de 54 países africanos de fuentes internacionales oficiales.",
@@ -241,7 +515,6 @@
         ]
       },
       {
-        "id": "maths",
         "title": "GeoLab Interactive",
         "tagline": "Laboratorio de geometría 2D, 3D e IA",
         "description": "Un laboratorio de geometría interactivo en el navegador: lienzo vectorial 2D, sólidos 3D manipulables, tutor IA Euclide y exportaciones académicas.",
@@ -267,7 +540,6 @@
         ]
       },
       {
-        "id": "opportunityos",
         "title": "Digit Opportunity",
         "tagline": "Encuentra las ayudas. Gánalas.",
         "description": "Un piloto automático de oportunidades para startups, pymes y profesionales africanos: descubre subvenciones, aceleradoras, concursos y licitaciones, y redacta solicitudes basadas en tus datos — enviando solo con aprobación humana.",
@@ -293,7 +565,6 @@
         ]
       },
       {
-        "id": "sikali",
         "title": "Sikali",
         "tagline": "Comercio social y afiliación local",
         "description": "Una plataforma beninesa de comercio social y afiliación local que convierte las recomendaciones de barrio en ventas medibles — comisión del 8 al 12 % fijada por el comerciante, pagada en 7 días tras la entrega.",
@@ -319,7 +590,6 @@
         ]
       },
       {
-        "id": "greenmetrics",
         "title": "GreenMetric",
         "tagline": "Gestión agrícola y análisis IA",
         "description": "Un SaaS de gestión agrícola que centraliza cultivos, cosechas y gastos en un panel y usa la IA para convertir los datos del campo en decisiones concretas.",
@@ -345,7 +615,6 @@
         ]
       },
       {
-        "id": "edulab",
         "title": "EduLab Africa",
         "tagline": "De la teoría a la práctica",
         "description": "Una comunidad educativa que conecta el conocimiento académico con habilidades reales mediante laboratorios virtuales, herramientas prácticas, mentores, foro y oportunidades.",
@@ -371,7 +640,6 @@
         ]
       },
       {
-        "id": "edushare",
         "title": "EduShare",
         "tagline": "Plataforma Educativa Open-Source con RAG IA",
         "description": "Una plataforma gratuita de PDF educativos para buscar, previsualizar, descargar y compartir materiales — con un asistente IA que responde preguntas y cita las páginas utilizadas.",
@@ -397,7 +665,6 @@
         ]
       },
       {
-        "id": "chimie",
         "title": "LaboVirtuel",
         "tagline": "Laboratorio de química virtual e IA",
         "description": "Un laboratorio de química virtual interactivo: manipula 119 sustancias, simula reacciones realistas y comprende cada fenómeno con un asistente IA pedagógico.",
@@ -423,7 +690,6 @@
         ]
       },
       {
-        "id": "saasui",
         "title": "SaaS-UI",
         "tagline": "Design systems listos para agentes IA",
         "description": "Un editor visual de design systems local-first que convierte una dirección de marca en CSS, Tailwind, TypeScript, JSON y Markdown exactos — y en el prompt preciso que un agente IA necesita para construir el sitio.",
@@ -476,13 +742,15 @@
       }
     ],
     "details": "Detalles",
-    "close": "Cerrar"
+    "screenshotAlt": "Captura de pantalla {{index}} de {{title}}",
+    "visitProject": "Visitar {{title}}",
+    "moreTech": "+{{count}}"
   },
   "experience": {
-    "sectionLabel": "Experience",
+    "sectionLabel": "Experiencia",
     "title": "Donde He",
-    "subtitle": "Every role has been a mission. Here's the impact I've made.",
-    "impactLabel": "Impact: ",
+    "subtitle": "Cada rol ha sido una misión. Este es el impacto que he generado.",
+    "impactLabel": "Impacto: ",
     "entries": [
       {
         "company": "Djeemm",
@@ -555,7 +823,8 @@
         "tags": [
           "Web Development",
           "Client Delivery",
-          "Fullstack"
+          "Fullstack",
+          "Integración de API"
         ],
         "impact": "Shipped production systems for real businesses."
       },
@@ -698,10 +967,33 @@
       }
     ]
   },
+  "hobbies": {
+    "sectionLabel": "Aficiones",
+    "title": "Más allá del código",
+    "subtitle": "Lo que me inspira y me recarga fuera del desarrollo.",
+    "list": [
+      {
+        "name": "Música",
+        "icon": "music"
+      },
+      {
+        "name": "Cine",
+        "icon": "film"
+      },
+      {
+        "name": "Deporte",
+        "icon": "sport"
+      },
+      {
+        "name": "Viajes",
+        "icon": "travel"
+      }
+    ]
+  },
   "vision": {
-    "sectionLabel": "Manifesto",
+    "sectionLabel": "Manifiesto",
     "title": "El Futuro que Estoy",
-    "subtitle": "More than a career. A mission to shape Africa's technological destiny.",
+    "subtitle": "Más que una carrera. Una misión para moldear el destino tecnológico de África.",
     "quote": "\"África no necesita alcanzar el futuro.\n<span>África necesita construirlo.</span>\"",
     "pillars": [
       {
@@ -721,26 +1013,15 @@
         "description": "Every product is measured by its real impact — on education, health, economic opportunity, and human potential. Not just revenue."
       }
     ],
-    "ctaText": "I'm looking for partners, investors, and builders who share this vision. If you're shaping Africa's tech future, let's connect.",
+    "ctaText": "Busco socios, inversores y constructores que compartan esta visión. Si estás dando forma al futuro tecnológico de África, conectemos.",
     "ctaButton": "Únete a la Misión"
   },
   "contact": {
-    "sectionLabel": "Contact",
-    "title": "Construyamos",
+    "sectionLabel": "Contacto",
+    "title": "Construyamos Juntos",
     "subtitle": "¿Tienes un proyecto, una idea o una visión compartida? Me encantaría saber de ti.",
     "heading": "Envíame un mensaje",
-    "description": "¿Tienes un proyecto, idea o visión compartida? Me encantaría saber de ti.",
-    "info": [
-      {
-        "label": "Email",
-        "value": "marinoatohoun@gmail.com"
-      },
-      {
-        "label": "Location",
-        "value": "Cotonou, Benin"
-      }
-    ],
-    "socialHeading": "Redes Sociales",
+    "description": "¿Tienes un proyecto, una idea o una visión compartida? Me encantaría saber de ti.",
     "socialLinks": {
       "github": "GitHub",
       "linkedin": "LinkedIn",
@@ -755,8 +1036,30 @@
       "emailPlaceholder": "juan@ejemplo.com",
       "messageLabel": "Tu Mensaje",
       "messagePlaceholder": "Cuéntame sobre tu proyecto o idea...",
-      "submitButton": "Enviar mensaje",
-      "directEmail": "O escribe directamente a:"
+      "submitButton": "Enviar mensaje"
+    },
+    "terminal": {
+      "filename": "contact.sh",
+      "connect": "connect --target marinoatohoun",
+      "scanning": "Comprobando disponibilidad...",
+      "statusLabel": "Estado: ",
+      "active": "ACTIVO",
+      "modeLabel": " | Modo: ",
+      "openToWork": "ABIERTO_A_PROYECTOS",
+      "send": "send --message \"hola\"",
+      "channel": "Canal de mensajes establecido.",
+      "getInfo": "get --info contacto",
+      "email": "Correo: marinoatohoun@gmail.com",
+      "location": "Ubicación: Cotonú, Benín",
+      "response": "Tiempo de respuesta: ~2-4 horas",
+      "protocol": "connect --protocol colaborador",
+      "ready": "Listo para construir algo increíble juntos..."
+    },
+    "mailto": {
+      "subject": "Mensaje de {{name}} desde tu portafolio",
+      "name": "Nombre",
+      "email": "Correo",
+      "message": "Mensaje"
     }
   },
   "footer": {
@@ -773,15 +1076,35 @@
   },
   "chat": {
     "initialMessage": "¡Hola! Soy el asistente de IA de Marino. ¡Pregúntame cualquier cosa sobre su trabajo, proyectos, habilidades o experiencia!",
-    "headerTitle": "IA de Marino",
+    "headerTitle": "La IA de Marino",
     "headerSubtitle": "Pregúntame sobre él",
     "inputPlaceholder": "Pregunta sobre Marino...",
     "buttonAriaLabel": "Chatea con la IA de Marino",
-    "errorMessage": "⚠️ {{error}}. Asegúrate de que el servidor esté funcionando (npm run dev:server)."
+    "errorMessage": "⚠️ {{error}}. Asegúrate de que el servidor esté funcionando (npm run dev:server).",
+    "answerIn": "Responde siempre en el idioma de la conversación, en español.",
+    "emptyReply": "El servidor no devolvió ninguna respuesta.",
+    "unknownError": "Error desconocido",
+    "contextTitle": "Datos del sitio — Portafolio de {{name}}",
+    "techProjectsLabel": "Proyectos técnicos"
   },
   "languages": {
     "en": "Inglés",
     "fr": "Francés",
     "es": "Español"
+  },
+  "common": {
+    "close": "Cerrar",
+    "available": "Disponible",
+    "location": "Cotonú, Benín",
+    "copyEmail": "Copiar correo",
+    "copied": "¡Copiado!",
+    "sendEmail": "Enviar un correo",
+    "responseTime": "~2-4 h de respuesta",
+    "orDirectly": "o directamente",
+    "scrollToAbout": "Desplazarse a la sección Sobre mí"
+  },
+  "meta": {
+    "title": "Mahouli Marino ATOHOUN — Ingeniero de IA y Creador de Productos",
+    "description": "Mahouli Marino ATOHOUN — Ingeniero de IA y Creador de Productos. Construyendo infraestructura de IA soberana para África con más de 10 plataformas en producción."
   }
 }

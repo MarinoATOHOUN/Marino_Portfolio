@@ -17,6 +17,7 @@ const fadeUp = {
 }
 
 function HeroTerminal() {
+  const { t } = useTranslation()
   const [phase, setPhase] = useState(0)
   const [cursor, setCursor] = useState(true)
   const metricsRef = useRef({ loss: 4.82, acc: 0.12, val_loss: 5.01, val_acc: 0.09, ppl: 12450 })
@@ -58,23 +59,23 @@ function HeroTerminal() {
   }, [])
 
   const lines = [
-    { type: 'cmd', content: 'python train.py --model african-gpt-175b --epochs 8 --batch-size 512 --lr 1.2e-4' },
-    { type: 'info', content: 'Loading dataset: african_multilingual_corpus_v4...' },
-    { type: 'info', content: 'Dataset loaded: 8.7B samples | 142 languages | 4.2T tokens' },
-    { type: 'config', label: 'Model Architecture', items: [
-      'Parameters: 175,284,301,056',
-      'Layers: 96 | Hidden dim: 12,288 | Heads: 96',
-      'Vocab size: 256,000 | Context: 8,192 tokens',
-      'Precision: bfloat16 | Gradient checkpointing: ON',
+    { type: 'cmd', content: t('hero.terminal.commandTrain') },
+    { type: 'info', content: t('hero.terminal.loadingDataset') },
+    { type: 'info', content: t('hero.terminal.datasetLoaded') },
+    { type: 'config', label: t('hero.terminal.modelArchitecture'), items: [
+      t('hero.terminal.parameters'),
+      t('hero.terminal.layers'),
+      t('hero.terminal.vocab'),
+      t('hero.terminal.precision'),
     ]},
-    { type: 'config', label: 'Training Setup', items: [
-      'Optimizer: AdamW (β₁=0.9, β₂=0.95, ε=1e-8)',
-      'Scheduler: Cosine decay w/ warmup (2,000 steps)',
-      'Weight decay: 0.1 | Gradient clipping: 1.0',
-      'Distributed: 512× H100 80GB | Parallelism: TP+PP+DP',
+    { type: 'config', label: t('hero.terminal.trainingSetup'), items: [
+      t('hero.terminal.optimizer'),
+      t('hero.terminal.scheduler'),
+      t('hero.terminal.weightDecay'),
+      t('hero.terminal.distributed'),
     ]},
-    { type: 'info', content: 'Initializing distributed training on 512 GPUs...' },
-    { type: 'info', content: 'Hardware ready — beginning training loop' },
+    { type: 'info', content: t('hero.terminal.initializing') },
+    { type: 'info', content: t('hero.terminal.hardwareReady') },
     { type: 'divider' },
     ...Array.from({ length: totalEpochs }, (_, i) => ({
       type: 'epoch',
@@ -82,7 +83,7 @@ function HeroTerminal() {
     })),
     { type: 'divider' },
     { type: 'result' },
-    { type: 'cmd', content: 'system.ready — african-gpt-175b trained | awaiting deployment' },
+    { type: 'cmd', content: t('hero.terminal.ready') },
   ]
 
   const isComplete = phase >= lines.length
@@ -124,15 +125,15 @@ function HeroTerminal() {
           <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500/60" />
           <span className="text-muted-foreground/50 ml-2 text-[9px] sm:text-[10px] md:text-[11px] tracking-wider flex items-center gap-1.5 uppercase">
             <Terminal size={11} className="text-blue-400/40" />
-            <span className="hidden sm:inline">african-gpt-175b — distributed_training.sh</span>
-            <span className="sm:hidden">training.sh</span>
+            <span className="hidden sm:inline">{t('hero.terminal.filename')}</span>
+            <span className="sm:hidden">{t('hero.terminal.filenameShort')}</span>
           </span>
           <span className="ml-auto flex items-center gap-1.5 text-[9px] text-muted-foreground/30">
             <span className="relative flex h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-60" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
             </span>
-            LIVE
+            {t('hero.terminal.live')}
           </span>
         </div>
 
@@ -216,7 +217,7 @@ function HeroTerminal() {
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <span className={`text-[10px] font-semibold ${isCurrent ? 'text-emerald-400' : 'text-gray-500'}`}>
-                      Epoch {String(e).padStart(2, '0')}/{totalEpochs}
+                      {t('hero.terminal.epoch')} {String(e).padStart(2, '0')}/{totalEpochs}
                     </span>
                     <div className="flex-1 max-w-[120px] h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
                       <motion.div
@@ -229,27 +230,27 @@ function HeroTerminal() {
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] sm:text-[11px]">
                     <span className="flex items-center gap-1">
-                      <span className="text-gray-600">loss</span>
+                      <span className="text-gray-600">{t('hero.terminal.loss')}</span>
                       <span className={isCurrent ? 'text-blue-400' : 'text-gray-400'}>{m.loss.toFixed(4)}</span>
                     </span>
                     <span className="text-gray-700">|</span>
                     <span className="flex items-center gap-1">
-                      <span className="text-gray-600">acc</span>
+                      <span className="text-gray-600">{t('hero.terminal.acc')}</span>
                       <span className={isCurrent ? 'text-emerald-400' : 'text-gray-400'}>{m.acc.toFixed(4)}</span>
                     </span>
                     <span className="text-gray-700">|</span>
                     <span className="flex items-center gap-1">
-                      <span className="text-gray-600">val_loss</span>
+                      <span className="text-gray-600">{t('hero.terminal.valLoss')}</span>
                       <span className={isCurrent ? 'text-orange-400' : 'text-gray-400'}>{m.val_loss.toFixed(4)}</span>
                     </span>
                     <span className="text-gray-700">|</span>
                     <span className="flex items-center gap-1">
-                      <span className="text-gray-600">val_acc</span>
+                      <span className="text-gray-600">{t('hero.terminal.valAcc')}</span>
                       <span className={isCurrent ? 'text-green-400' : 'text-gray-400'}>{m.val_acc.toFixed(4)}</span>
                     </span>
                     <span className="text-gray-700">|</span>
                     <span className="flex items-center gap-1">
-                      <span className="text-gray-600">ppl</span>
+                      <span className="text-gray-600">{t('hero.terminal.ppl')}</span>
                       <span className={isCurrent ? 'text-purple-400' : 'text-gray-400'}>{m.ppl.toFixed(1)}</span>
                     </span>
                     {isCurrent && (
@@ -277,14 +278,14 @@ function HeroTerminal() {
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <BrainCircuit size={14} className="text-emerald-400/60" />
-                    <span className="text-emerald-400/80 font-semibold text-[11px] uppercase tracking-wider">Training Complete</span>
+                    <span className="text-emerald-400/80 font-semibold text-[11px] uppercase tracking-wider">{t('hero.terminal.trainingComplete')}</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
-                      { label: 'Final Loss', value: last.loss.toFixed(4), color: 'text-blue-400' },
-                      { label: 'Final Accuracy', value: `${(last.acc * 100).toFixed(2)}%`, color: 'text-emerald-400' },
-                      { label: 'Best Val Loss', value: last.val_loss.toFixed(4), color: 'text-orange-400' },
-                      { label: 'Best Val Acc', value: `${(last.val_acc * 100).toFixed(2)}%`, color: 'text-green-400' },
+                      { label: t('hero.terminal.finalLoss'), value: last.loss.toFixed(4), color: 'text-blue-400' },
+                      { label: t('hero.terminal.finalAccuracy'), value: `${(last.acc * 100).toFixed(2)}%`, color: 'text-emerald-400' },
+                      { label: t('hero.terminal.bestValLoss'), value: last.val_loss.toFixed(4), color: 'text-orange-400' },
+                      { label: t('hero.terminal.bestValAcc'), value: `${(last.val_acc * 100).toFixed(2)}%`, color: 'text-green-400' },
                     ].map((stat, j) => (
                       <motion.div
                         key={j}
@@ -519,6 +520,7 @@ export default function Hero({ onNavClick }) {
         animate={{ opacity: 1 }}
         transition={{ delay: 3 }}
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground/90 hover:text-gray-400 transition-colors z-10"
+        aria-label={t('common.scrollToAbout')}
       >
         <motion.div
           animate={{ y: [0, 6, 0] }}

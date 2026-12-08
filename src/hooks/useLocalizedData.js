@@ -4,12 +4,26 @@ import { projects as enProjects, techProjects as enTechProjects } from '@/data/p
 import { skillCategories as enSkillCategories } from '@/data/skills'
 import { expertise as enExpertise } from '@/data/skills'
 
+const warnedMissingKeys = new Set()
+
+function warnMissing(path) {
+  if (!import.meta.env.DEV || warnedMissingKeys.has(path)) return
+  warnedMissingKeys.add(path)
+  console.warn(
+    `[i18n] Traduction manquante : ${path}. Ajoutez-la dans fr.json, en.json et es.json (voir docs/I18N.md).`
+  )
+}
+
 function getTranslated(t, i18n, path, fallback) {
-  return i18n.exists(path) ? t(path) : fallback
+  if (i18n.exists(path)) return t(path)
+  warnMissing(path)
+  return fallback
 }
 
 function getTranslatedArray(t, i18n, path, fallback) {
-  return i18n.exists(path) ? t(path, { returnObjects: true }) : fallback
+  if (i18n.exists(path)) return t(path, { returnObjects: true })
+  warnMissing(path)
+  return fallback
 }
 
 export function useLocalizedData() {

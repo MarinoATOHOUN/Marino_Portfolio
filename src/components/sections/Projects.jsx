@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 
 function ProjectModal({ project, onClose, labels, categoryLabel }) {
+  const { t } = useTranslation()
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -136,7 +137,7 @@ function ProjectModal({ project, onClose, labels, categoryLabel }) {
                 <div key={image} className="overflow-hidden rounded-lg border border-white/[0.06]">
                   <img
                     src={image}
-                    alt={`${project.title} screenshot ${index + 2}`}
+                    alt={t('projects.screenshotAlt', { index: index + 2, title: project.title })}
                     loading="lazy"
                     decoding="async"
                     className="w-full aspect-[16/10] object-cover object-top"
@@ -327,7 +328,7 @@ export default function Projects() {
                               href={project.links.site}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`${labels.visit} ${project.title}`}
+                              aria-label={t('projects.visitProject', { title: project.title })}
                               className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/[0.06] text-gray-500 hover:text-green-400 hover:border-green-500/30 transition-colors"
                             >
                               <ExternalLink size={14} />
@@ -351,7 +352,7 @@ export default function Projects() {
                           ))}
                           {project.stack.length > 3 && (
                             <span className="px-2 py-0.5 text-[10px] text-gray-600">
-                              +{project.stack.length - 3}
+                              {t('projects.moreTech', { count: project.stack.length - 3 })}
                             </span>
                           )}
                         </div>
