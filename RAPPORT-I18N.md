@@ -313,3 +313,71 @@ Pour ajouter un texte dans ce projet :
 
 Ce fonctionnement est vérifiable, reproductible et ne dépend d’aucun service
 externe pour le contrôle statique.
+
+---
+
+## 10. Détection automatique et CV multilingue
+
+### 10.1 Détection de la langue
+
+La détection reposait déjà sur `i18next-browser-languagedetector`, mais un écart
+a été identifié : `navigator.language` renvoie souvent une locale régionale
+(`en-US`, `es-ES`, `fr-FR`). `i18n.language` conservait cette région, donc la
+comparaison avec `['fr', 'en', 'es']` échouait et `<html lang>` retombait sur
+`fr` — alors que les textes étaient bien traduits. Le sélecteur affichait aussi
+FR comme langue active.
+
+Correction :
+
+- ajout de `normalizeLanguage()` dans `src/i18n/index.js` ;
+- `convertDetectedLanguage` normalise la valeur du détecteur ;
+- `<html lang>`, `localStorage` et le sélecteur utilisent la langue de base ;
+- le lien CV utilise la même normalisation.
+
+Tests réalisés avec Chrome headless, profils vierges et `--lang` :
+
+| Navigateur | `<html lang>` | Titre |
+|---|---|---|
+| `en-US,en` | `en` | `Mahouli Marino ATOHOUN — AI Engineer & Product Builder` |
+| `es-ES,es` | `es` | `Mahouli Marino ATOHOUN — Ingeniero de IA y Creador de Productos` |
+| `fr-FR,fr` | `fr` | `Mahouli Marino ATOHOUN — Ingénieur IA & Créateur de Produits` |
+
+Persistance vérifiée : après une première visite en `es`, une visite avec un
+navigateur en `en` conserve `es` ; un lien `?lang=fr` reprend la priorité.
+
+### 10.2 CV FR / EN / ES
+
+Trois PDF A4 sont générés dans `public/cv/` :
+
+```text
+cv-marino-atohoun-fr.pdf
+cv-marino-atohoun-en.pdf
+cv-marino-atohoun-es.pdf
+```
+
+- source : `cv.html` (français, design et photo) ;
+- traductions : `scripts/build-cv.mjs` ;
+- commande : `npm run build:cv` ;
+- lien Hero : `/cv/cv-marino-atohoun-${normalizeLanguage(i18n.language)}.pdf`
+  avec attribut `download` ;
+- l’espagnol est imprimé avec un ajustement `zoom: 0.9` pour rester sur
+  **3 pages A4** malgré des textes plus longs.
+
+Contrôles :
+
+```text
+fr: Pages: 3 — Page size: 594.96 x 841.92 pts (A4)
+en: Pages: 3 — Page size: 594.96 x 841.92 pts (A4)
+es: Pages: 3 — Page size: 594.96 x 841.92 pts (A4)
+```
+
+`pdftotext` a été utilisé pour vérifier l’absence de texte français résiduel
+dans les versions EN/ES. Seuls les noms propres (IFRI, Cotonou, Davié,
+Djeemm, BlackBenAI) restent inchangés.
+
+### 10.3 Documentation mise à jour
+
+- `AGENTS.md` : nouvelle section 10 (détection + CV), item de Definition of Done.
+- `docs/I18N.md` : nouvelle section 11 (CV multilingue), architecture et
+  normalisation.
+- `package.json` : script `build:cv`.

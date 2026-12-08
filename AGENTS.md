@@ -170,7 +170,51 @@ npm run build        # le build lance check:i18n via prebuild
 - chaîne en dur → remplacer par `t('...')` ;
 - clé dynamique sans correspondance → ajouter les entrées indexées attendues.
 
-## 10. Périmètre backend
+## 10. Détection automatique et CV multilingue
+
+### 10.1 Détection de la langue
+
+L’ordre de détection est défini dans `src/i18n/index.js` et ne doit pas être
+modifié sans raison :
+
+1. `?lang=fr|en|es` (lien partagé) ;
+2. langue choisie manuellement, conservée dans `localStorage`
+   (`portfolio_lng`) ;
+3. langue du navigateur (`navigator.language`) ;
+4. attribut `<html lang>`.
+
+Les locales régionales sont normalisées : `en-US`, `en-GB` → `en` ;
+`es-419`, `es-ES` → `es` ; `fr-FR`, `fr-CA` → `fr`. Toute langue non gérée
+retombe sur `fr`. Utiliser `normalizeLanguage()` plutôt que de comparer
+directement `i18n.language`, qui peut contenir une région.
+
+### 10.2 CV téléchargeable dans la langue active
+
+Trois PDF A4 sont disponibles :
+
+```text
+public/cv/cv-marino-atohoun-fr.pdf
+public/cv/cv-marino-atohoun-en.pdf
+public/cv/cv-marino-atohoun-es.pdf
+```
+
+Le bouton « Mon CV » du Hero pointe vers le PDF de la langue active. Ne jamais
+coder en dur un seul PDF : utiliser `normalizeLanguage(i18n.language)`.
+
+Pour modifier le CV :
+
+1. modifier `cv.html` (source française, design et photo) ;
+2. mettre à jour les traductions `EN` et `ES` dans `scripts/build-cv.mjs` ;
+3. lancer `npm run build:cv` (nécessite Google Chrome ou Chromium) ;
+4. vérifier que chaque PDF fait **3 pages A4** et ne contient pas de texte
+   français résiduel en EN/ES ;
+5. committer les trois PDF.
+
+Le script conserve la structure et les styles ; seules les lignes de texte sont
+traduites. Pour l’espagnol, un ajustement d’impression (`zoom: 0.9`) évite un
+débordement sur des pages supplémentaires.
+
+## 11. Périmètre backend
 
 Ce dépôt ne contient **pas** de backend Django/DRF. Le serveur est Express
 (`server/index.js`, exposé via `api/index.js` sur Vercel). Le script
@@ -178,7 +222,7 @@ Ce dépôt ne contient **pas** de backend Django/DRF. Le serveur est Express
 Si un backend Django est ajouté un jour, créer ce script et documenter son
 exécution avant de considérer la tâche terminée.
 
-## 11. Definition of Done
+## 12. Definition of Done
 
 Une tâche est terminée seulement si :
 
@@ -188,7 +232,9 @@ Une tâche est terminée seulement si :
 - [ ] `npm run check:i18n` retourne 0 ;
 - [ ] `npm run lint` ne rapporte aucune erreur ;
 - [ ] `npm run build` réussit ;
-- [ ] la bascule FR / EN / ES a été vérifiée sur les zones modifiées.
+- [ ] la bascule FR / EN / ES a été vérifiée sur les zones modifiées ;
+- [ ] si le CV a changé, les trois PDF ont été régénérés avec
+  `npm run build:cv`, font 3 pages A4 et sont à jour dans `public/cv/`.
 
 Documentation détaillée : [`docs/I18N.md`](docs/I18N.md).
 Rapport de la mise en place : [`RAPPORT-I18N.md`](RAPPORT-I18N.md).

@@ -9,9 +9,18 @@ import es from './locales/es.json'
 const STORAGE_KEY = 'portfolio_lng'
 const SUPPORTED_LANGUAGES = ['fr', 'en', 'es']
 
+/**
+ * Réduit une locale navigateur (`en-US`, `es-419`, `fr-FR`) à l'une des trois
+ * langues du site. Retourne `fr` pour toute langue non supportée.
+ */
+export function normalizeLanguage(lng) {
+  const base = String(lng || '').toLowerCase().split('-')[0]
+  return SUPPORTED_LANGUAGES.includes(base) ? base : 'fr'
+}
+
 function syncHtmlLang(lng) {
   if (typeof document === 'undefined') return
-  const language = SUPPORTED_LANGUAGES.includes(lng) ? lng : 'fr'
+  const language = normalizeLanguage(lng)
   document.documentElement.lang = language
   document.title = i18n.t('meta.title')
 
@@ -46,6 +55,8 @@ i18n
       lookupQuerystring: 'lang',
       lookupLocalStorage: STORAGE_KEY,
       caches: ['localStorage'],
+      // `navigator.language` renvoie souvent `en-US` ou `es-419`.
+      convertDetectedLanguage: normalizeLanguage,
     },
     interpolation: {
       escapeValue: false,
@@ -53,7 +64,7 @@ i18n
   })
 
 i18n.on('languageChanged', (lng) => {
-  const language = SUPPORTED_LANGUAGES.includes(lng) ? lng : 'fr'
+  const language = normalizeLanguage(lng)
   localStorage.setItem(STORAGE_KEY, language)
   syncHtmlLang(language)
 })

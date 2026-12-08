@@ -10,6 +10,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "check:i18n": "node scripts/check-i18n.js",
+    "build:cv": "node scripts/build-cv.mjs",
     "prebuild": "npm run check:i18n",
     "preview": "vite preview"
   },

@@ -5,6 +5,7 @@ import NeuralNetwork from '@/components/canvas/NeuralNetwork'
 import TypeWriter from '@/components/effects/TypeWriter'
 import { DataFlow } from '@/components/effects/DataFlow'
 import { useTranslation } from 'react-i18next'
+import { normalizeLanguage } from '@/i18n'
 
 const stagger = {
   initial: {},
@@ -338,8 +339,9 @@ function HeroTerminal() {
 }
 
 export default function Hero({ onNavClick }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [scrollY, setScrollY] = useState(0)
+  const cvLanguage = normalizeLanguage(i18n.language)
 
   const typingRoles = t('hero.typedStrings', { returnObjects: true })
   const stats = t('hero.stats', { returnObjects: true })
@@ -448,9 +450,8 @@ export default function Hero({ onNavClick }) {
           </button>
 
           <a
-            href="/cv-marino-atohoun.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`/cv/cv-marino-atohoun-${cvLanguage}.pdf`}
+            download={`cv-marino-atohoun-${cvLanguage}.pdf`}
             className="px-7 py-3.5 border text-gray-500 hover:text-muted-foreground/80 font-medium rounded-xl transition-all duration-300 hover:border-foreground/15" style={{ borderColor: 'var(--theme-border-01)' }}
           >
             {t('hero.resume')}
