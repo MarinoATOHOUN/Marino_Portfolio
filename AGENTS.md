@@ -202,6 +202,10 @@ Le bouton « Mon CV » du Hero ouvre dans un nouvel onglet le PDF de la langue
 active (pas de téléchargement forcé). Ne jamais coder en dur un seul PDF :
 utiliser `normalizeLanguage(i18n.language)`.
 
+Dans `cv.html`, chaque carte projet (page 3) est un lien `<a>` vers le site du
+projet : l’URL couvre toute la carte, le titre est suivi d’un `↗`. Les neuf
+URLs doivent rester identiques dans les trois langues et se terminer par `/`.
+
 Pour modifier le CV :
 
 1. modifier `cv.html` (source française, design et photo) ;
