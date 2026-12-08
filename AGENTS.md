@@ -188,7 +188,7 @@ Les locales régionales sont normalisées : `en-US`, `en-GB` → `en` ;
 retombe sur `fr`. Utiliser `normalizeLanguage()` plutôt que de comparer
 directement `i18n.language`, qui peut contenir une région.
 
-### 10.2 CV téléchargeable dans la langue active
+### 10.2 CV dans la langue active
 
 Trois PDF A4 sont disponibles :
 
@@ -198,8 +198,9 @@ public/cv/cv-marino-atohoun-en.pdf
 public/cv/cv-marino-atohoun-es.pdf
 ```
 
-Le bouton « Mon CV » du Hero pointe vers le PDF de la langue active. Ne jamais
-coder en dur un seul PDF : utiliser `normalizeLanguage(i18n.language)`.
+Le bouton « Mon CV » du Hero ouvre dans un nouvel onglet le PDF de la langue
+active (pas de téléchargement forcé). Ne jamais coder en dur un seul PDF :
+utiliser `normalizeLanguage(i18n.language)`.
 
 Pour modifier le CV :
 

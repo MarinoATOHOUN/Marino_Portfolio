@@ -358,8 +358,8 @@ cv-marino-atohoun-es.pdf
 - source : `cv.html` (français, design et photo) ;
 - traductions : `scripts/build-cv.mjs` ;
 - commande : `npm run build:cv` ;
-- lien Hero : `/cv/cv-marino-atohoun-${normalizeLanguage(i18n.language)}.pdf`
-  avec attribut `download` ;
+- lien Hero : `/cv/cv-marino-atohoun-${normalizeLanguage(i18n.language)}.pdf`,
+  ouvert dans un nouvel onglet (`target="_blank"`), sans téléchargement forcé ;
 - l’espagnol est imprimé avec un ajustement `zoom: 0.9` pour rester sur
   **3 pages A4** malgré des textes plus longs.
 
