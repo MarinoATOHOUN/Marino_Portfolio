@@ -515,10 +515,10 @@
         ]
       },
       {
-        "title": "GeoLab Interactive",
+        "title": "Maths Labovirtuel",
         "tagline": "Laboratoire de géométrie 2D, 3D & IA",
         "description": "Un laboratoire de géométrie interactif dans le navigateur : canevas vectoriel 2D, solides 3D manipulables, tuteur IA Euclide et exports académiques.",
-        "fullDescription": "GeoLab fait vivre la géométrie du plan à l'espace 3D. Il combine 35 outils de construction vectorielle, 10 solides 3D manipulables, 6 modules de cours guidés et 7 exercices interactifs. Les figures recalculent longueurs, angles et invariants en temps réel, tandis que le tuteur IA Euclide guide le raisonnement pas à pas sans donner la solution. Les travaux s'exportent en PDF A4, SVG, PNG ou GeoGebra, directement dans le navigateur, sans installation.",
+        "fullDescription": "Maths Labovirtuel fait vivre la géométrie du plan à l'espace 3D. Il combine 35 outils de construction vectorielle, 10 solides 3D manipulables, 6 modules de cours guidés et 7 exercices interactifs. Les figures recalculent longueurs, angles et invariants en temps réel, tandis que le tuteur IA Euclide guide le raisonnement pas à pas sans donner la solution. Les travaux s'exportent en PDF A4, SVG, PNG ou GeoGebra, directement dans le navigateur, sans installation.",
         "problem": "Une figure figée n'illustre qu'un seul cas, ce qui empêche de distinguer ce qui est toujours vrai d'un simple accident de tracé.",
         "solution": "Un canevas qui recalcule en temps réel longueurs, angles et propriétés lorsque les points bougent, transformant les théorèmes en preuves visibles avec un guidage IA.",
         "impact": "Les élèves explorent, conjecturent et vérifient ; les enseignants projettent des figures vivantes et gagnent du temps sur la préparation des fiches.",
@@ -590,10 +590,10 @@
         ]
       },
       {
-        "title": "GreenMetric",
+        "title": "GreenMetrics",
         "tagline": "Gestion agricole & analyses IA",
         "description": "Un SaaS de gestion agricole qui centralise cultures, récoltes et dépenses dans un tableau de bord et utilise l'IA pour transformer les données du terrain en décisions concrètes.",
-        "fullDescription": "GreenMetric offre aux agriculteurs un seul endroit pour piloter leur exploitation : parcelles avec dates de plantation, surfaces et coûts initiaux ; récoltes avec quantité, qualité et prix de vente ; dépenses catégorisées en FCFA ; et un tableau de bord avec statistiques clés et évolutions. Les rapports IA génèrent synthèses et pistes d'amélioration à partir des données de la ferme, tandis qu'un conseiller IA répond aux questions pratiques. Le tout est exportable en CSV et accessible sur mobile, tablette ou ordinateur.",
+        "fullDescription": "GreenMetrics offre aux agriculteurs un seul endroit pour piloter leur exploitation : parcelles avec dates de plantation, surfaces et coûts initiaux ; récoltes avec quantité, qualité et prix de vente ; dépenses catégorisées en FCFA ; et un tableau de bord avec statistiques clés et évolutions. Les rapports IA génèrent synthèses et pistes d'amélioration à partir des données de la ferme, tandis qu'un conseiller IA répond aux questions pratiques. Le tout est exportable en CSV et accessible sur mobile, tablette ou ordinateur.",
         "problem": "Les agriculteurs africains n'ont pas accès aux outils data-driven pour la gestion des cultures et l'accès au marché.",
         "solution": "Une plateforme SaaS complète combinant gestion agricole, intelligence artificielle et marketplace.",
         "impact": "Permettre aux agriculteurs africains d'augmenter leur productivité et de réduire leurs coûts.",
@@ -665,10 +665,10 @@
         ]
       },
       {
-        "title": "LaboVirtuel",
+        "title": "Chimie LaboVirtuel",
         "tagline": "Laboratoire de chimie virtuel & IA",
         "description": "Un laboratoire de chimie virtuel interactif : manipulez 119 substances, simulez des réactions réalistes et comprenez chaque phénomène avec un assistant IA pédagogique.",
-        "fullDescription": "LaboVirtuel recrée une paillasse de chimie complète dans le navigateur. Les élèves choisissent parmi 119 substances documentées, utilisent la verrerie et les équipements, ajustent quantités et température, puis observent des réactions simulées avec équations et explications. Un tableau périodique interactif, des kits d'expériences à faible coût et un assistant IA pédagogique soutiennent l'apprentissage, tandis que la plateforme s'aligne sur les programmes BAC, WAEC, GCE, CAPES et ENEM. Aucun laboratoire physique ni installation requis — juste un navigateur.",
+        "fullDescription": "Chimie LaboVirtuel recrée une paillasse de chimie complète dans le navigateur. Les élèves choisissent parmi 119 substances documentées, utilisent la verrerie et les équipements, ajustent quantités et température, puis observent des réactions simulées avec équations et explications. Un tableau périodique interactif, des kits d'expériences à faible coût et un assistant IA pédagogique soutiennent l'apprentissage, tandis que la plateforme s'aligne sur les programmes BAC, WAEC, GCE, CAPES et ENEM. Aucun laboratoire physique ni installation requis — juste un navigateur.",
         "problem": "De nombreuses écoles africaines manquent de laboratoires de chimie fonctionnels, privant les élèves des expériences pratiques au cœur de l'éducation scientifique.",
         "solution": "Un laboratoire virtuel dans le navigateur avec substances, équipements, réactions réalistes et guidage IA, conçu pour les contextes à faibles ressources.",
         "impact": "Donner aux élèves de 15+ pays africains accès à une chimie pratique sans le coût, les risques ou l'infrastructure d'un laboratoire physique.",

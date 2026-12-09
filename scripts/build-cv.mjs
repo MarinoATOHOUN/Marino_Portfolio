@@ -58,8 +58,8 @@ const EN = {
     '<div class="experience-impact">Built the AI brain of an international recruitment platform.</div>',
   '<span class="experience-period">2025 &mdash; Présent &bull; Cotonou, Bénin</span>':
     '<span class="experience-period">2025 &mdash; Present &bull; Cotonou, Benin</span>',
-  '<li>Fondé et dirigé BlackBenAI, startup béninoise d&rsquo;IA souveraine : <strong>12+ projets en production</strong>, avec la direction technique et produit de <strong>9 plateformes</strong> (AfriDataHub, GeoLab, Digit Opportunity, Sikali, GreenMetric, EduLab Africa, EduShare, LaboVirtuel, SaaS-UI).</li>':
-    '<li>Founded and led BlackBenAI, a Beninese sovereign AI startup: <strong>12+ production projects</strong>, with technical and product leadership of <strong>9 platforms</strong> (AfriDataHub, GeoLab, Digit Opportunity, Sikali, GreenMetric, EduLab Africa, EduShare, LaboVirtuel, SaaS-UI).</li>',
+  '<li>Fondé et dirigé BlackBenAI, startup béninoise d&rsquo;IA souveraine : <strong>12+ projets en production</strong>, avec la direction technique et produit de <strong>9 plateformes</strong> (AfriDataHub, Maths Labovirtuel, Digit Opportunity, Sikali, GreenMetrics, EduLab Africa, EduShare, Chimie LaboVirtuel, SaaS-UI).</li>':
+    '<li>Founded and led BlackBenAI, a Beninese sovereign AI startup: <strong>12+ production projects</strong>, with technical and product leadership of <strong>9 platforms</strong> (AfriDataHub, Maths Labovirtuel, Digit Opportunity, Sikali, GreenMetrics, EduLab Africa, EduShare, Chimie LaboVirtuel, SaaS-UI).</li>',
   '<li>Piloté la roadmap, l&rsquo;architecture, les revues techniques, la qualité et les déploiements ; coordonné contributeurs, partenaires et parties prenantes.</li>':
     '<li>Led the roadmap, architecture, technical reviews, quality and deployments; coordinated contributors, partners and stakeholders.</li>',
   '<li>Architecturé et déployé l&rsquo;infrastructure complète (Docker, Nginx, PostgreSQL, Redis) sur 3 VPS gérant <strong>50+ conteneurs</strong>.</li>':
@@ -230,8 +230,8 @@ const ES = {
     '<span class="experience-role">Fundador, CEO &amp; Tech Lead</span>',
   '<span class="experience-period">2025 &mdash; Présent &bull; Cotonou, Bénin</span>':
     '<span class="experience-period">2025 &mdash; Presente &bull; Cotonú, Benín</span>',
-  '<li>Fondé et dirigé BlackBenAI, startup béninoise d&rsquo;IA souveraine : <strong>12+ projets en production</strong>, avec la direction technique et produit de <strong>9 plateformes</strong> (AfriDataHub, GeoLab, Digit Opportunity, Sikali, GreenMetric, EduLab Africa, EduShare, LaboVirtuel, SaaS-UI).</li>':
-    '<li>Fundé y dirigí BlackBenAI, startup beninesa de IA soberana: <strong>12+ proyectos en producción</strong>, con la dirección técnica y de producto de <strong>9 plataformas</strong> (AfriDataHub, GeoLab, Digit Opportunity, Sikali, GreenMetric, EduLab Africa, EduShare, LaboVirtuel, SaaS-UI).</li>',
+  '<li>Fondé et dirigé BlackBenAI, startup béninoise d&rsquo;IA souveraine : <strong>12+ projets en production</strong>, avec la direction technique et produit de <strong>9 plateformes</strong> (AfriDataHub, Maths Labovirtuel, Digit Opportunity, Sikali, GreenMetrics, EduLab Africa, EduShare, Chimie LaboVirtuel, SaaS-UI).</li>':
+    '<li>Fundé y dirigí BlackBenAI, startup beninesa de IA soberana: <strong>12+ proyectos en producción</strong>, con la dirección técnica y de producto de <strong>9 plataformas</strong> (AfriDataHub, Maths Labovirtuel, Digit Opportunity, Sikali, GreenMetrics, EduLab Africa, EduShare, Chimie LaboVirtuel, SaaS-UI).</li>',
   '<li>Piloté la roadmap, l&rsquo;architecture, les revues techniques, la qualité et les déploiements ; coordonné contributeurs, partenaires et parties prenantes.</li>':
     '<li>Lideré el roadmap, la arquitectura, las revisiones técnicas, la calidad y los despliegues; coordiné colaboradores, socios y stakeholders.</li>',
   '<li>Architecturé et déployé l&rsquo;infrastructure complète (Docker, Nginx, PostgreSQL, Redis) sur 3 VPS gérant <strong>50+ conteneurs</strong>.</li>':
